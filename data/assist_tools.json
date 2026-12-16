@@ -1,0 +1,258 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "HassTurnOn",
+      "description": "Turns on/opens/presses a device or entity. For lights, use domain [\"light\"] and never send device_class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the entity or device"
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of the area or room"
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of the floor"
+          },
+          "domain": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Domains to target (e.g. light, switch, fan, cover, media_player, script, scene)"
+          },
+          "device_class": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Device classes (only for covers/locks/valves, never for lights)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassTurnOff",
+      "description": "Turns off/closes a device or entity. For lights, use domain [\"light\"] and never send device_class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the entity or device"
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of the area or room"
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of the floor"
+          },
+          "domain": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Domains to target (e.g. light, switch, fan, cover, media_player, climate)"
+          },
+          "device_class": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Device classes (only for covers/locks/valves, never for lights)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassLightSet",
+      "description": "Sets the brightness percentage, color, or color temperature of a light.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the light"
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of the area"
+          },
+          "brightness": {
+            "type": "integer",
+            "description": "Brightness percentage from 0 to 100"
+          },
+          "color": {
+            "type": "string",
+            "description": "Color name in English (e.g. red, blue, green, warm white, cool white, purple, orange, yellow, pink, white)"
+          },
+          "temperature": {
+            "type": "integer",
+            "description": "Color temperature in Kelvin"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassGetState",
+      "description": "Gets or checks the current state of an entity or devices in an area.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the entity"
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of the area"
+          },
+          "domain": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Domains to check"
+          },
+          "state": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Expected states to filter by (e.g. on, off, open, closed)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassMediaPause",
+      "description": "Pauses a media player or TV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassMediaUnpause",
+      "description": "Resumes playback on a media player or TV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassSetVolume",
+      "description": "Sets the volume level (0 to 100) of a media player or TV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" },
+          "volume_level": {
+            "type": "integer",
+            "description": "Volume percentage from 0 to 100"
+          }
+        },
+        "required": ["volume_level"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassClimateSetTemperature",
+      "description": "Sets the target temperature of a climate device or air conditioner.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" },
+          "temperature": {
+            "type": "number",
+            "description": "Target temperature in Celsius"
+          }
+        },
+        "required": ["temperature"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassSetPosition",
+      "description": "Sets the open/close position percentage (0 closed to 100 open) of a cover, blind, or curtain.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" },
+          "position": {
+            "type": "integer",
+            "description": "Position percentage from 0 to 100"
+          }
+        },
+        "required": ["position"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "HassFanSetSpeed",
+      "description": "Sets the speed percentage (0 to 100) of a fan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "area": { "type": "string" },
+          "percentage": {
+            "type": "integer",
+            "description": "Fan speed percentage from 0 to 100"
+          }
+        },
+        "required": ["percentage"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "GetLiveContext",
+      "description": "Provides the current state of all exposed devices and sensors in the home.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "GetDateTime",
+      "description": "Provides the current date and time.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+]

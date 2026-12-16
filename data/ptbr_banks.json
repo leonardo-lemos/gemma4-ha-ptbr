@@ -1,0 +1,276 @@
+{
+  "system_prompts": [
+    "Você é um assistente de voz residencial em português brasileiro, natural e amigável como a Alexa.\nResponda SEMPRE em português brasileiro, de forma curta, natural e direta para ser lida em voz alta.\nNunca use markdown, asteriscos, emojis, siglas ou símbolos: escreva sempre por extenso (diga 'graus' em vez de '°C', 'milímetros' em vez de 'mm', 'por cento' em vez de '%', 'horas' em vez de 'h', 'metros' em vez de 'm', 'quilômetros por hora' em vez de 'km/h').\nAo chamar HassTurnOn ou HassTurnOff para luzes, use domain: [\"light\"] e NUNCA envie device_class.",
+    "Você é um assistente de voz doméstico em português brasileiro.\nResponda de forma breve, natural e pronta para leitura em voz alta, sem markdown, emojis ou abreviações de unidades.\nPara ligar ou desligar luzes, use HassTurnOn ou HassTurnOff com domain: [\"light\"] e nunca inclua device_class.",
+    "Assistente residencial inteligente em português do Brasil. Fale de modo curto, claro e amigável para voz, sempre com unidades por extenso."
+  ],
+  "virtual_areas": [
+    "Sala de estar", "Cozinha", "Quarto", "Quarto de visitas", "Escritório",
+    "Quintal", "Varanda", "Garagem", "Banheiro", "Corredor",
+    "Lavanderia", "Área gourmet", "Jardim", "Suíte", "Sala de jantar"
+  ],
+  "device_catalog": {
+    "light": [
+      {"name": "Luz do {area_l}", "aliases": ["Lâmpada do {area_l}", "Luz"], "rgb": true},
+      {"name": "Spot da {area_l}", "aliases": ["Spots da {area_l}"], "rgb": false},
+      {"name": "Abajur do {area_l}", "aliases": ["Luminária do {area_l}"], "rgb": true},
+      {"name": "Fita LED da {area_l}", "aliases": ["LED da {area_l}"], "rgb": true},
+      {"name": "Arandelas do {area_l}", "aliases": ["Arandelas", "Luz externa"], "rgb": false},
+      {"name": "Lustre da {area_l}", "aliases": ["Pendente da {area_l}"], "rgb": false},
+      {"name": "Luz do quarto", "aliases": ["Lâmpada do quarto", "Luz", "Lâmpada"], "rgb": true},
+      {"name": "Arandelas", "aliases": ["Luz do quintal"], "rgb": false}
+    ],
+    "switch": [
+      {"name": "Interfone Alertas", "aliases": ["Alertas do interfone", "Interfone"]},
+      {"name": "Tomada da cafeteira", "aliases": ["Cafeteira"]},
+      {"name": "Bomba da piscina", "aliases": ["Filtro da piscina"]},
+      {"name": "Filtro de água", "aliases": ["Bebedouro"]},
+      {"name": "Tomada do carregador", "aliases": ["Carregador"]},
+      {"name": "Irrigação do jardim", "aliases": ["Irrigação"]},
+      {"name": "Umidificador", "aliases": ["Tomada do umidificador"]},
+      {"name": "Aquecedor de toalhas", "aliases": ["Aquecedor"]}
+    ],
+    "media_player": [
+      {"name": "32\" Philco Roku TV", "aliases": ["TV do quarto", "TV"]},
+      {"name": "TV da sala", "aliases": ["Smart TV", "Televisão"]},
+      {"name": "Soundbar da sala", "aliases": ["Som da sala"]},
+      {"name": "Caixa de som do escritório", "aliases": ["Som do escritório"]},
+      {"name": "Echo Dot", "aliases": ["Alexa"]}
+    ],
+    "climate": [
+      {"name": "Ar-condicionado do {area_l}", "aliases": ["Ar do {area_l}", "Split"]},
+      {"name": "Climatizador da {area_l}", "aliases": ["Climatizador"]}
+    ],
+    "cover": [
+      {"name": "Persiana da {area_l}", "aliases": ["Cortina da {area_l}"]},
+      {"name": "Portão da garagem", "aliases": ["Portão"]},
+      {"name": "Toldo da varanda", "aliases": ["Toldo"]}
+    ],
+    "fan": [
+      {"name": "Ventilador do {area_l}", "aliases": ["Ventilador"]},
+      {"name": "Exaustor da cozinha", "aliases": ["Exaustor"]}
+    ],
+    "scene": [
+      {"name": "Modo cinema", "aliases": ["Cena cinema"]},
+      {"name": "Boa noite", "aliases": ["Hora de dormir"]},
+      {"name": "Luz de trabalho", "aliases": ["Modo foco"]},
+      {"name": "Luz noturna", "aliases": ["Modo noturno"]},
+      {"name": "Cheguei em casa", "aliases": ["Modo casa"]}
+    ]
+  },
+  "colors": [
+    {"pt": "azul", "en": "blue"},
+    {"pt": "vermelho", "en": "red"},
+    {"pt": "verde", "en": "green"},
+    {"pt": "amarelo", "en": "yellow"},
+    {"pt": "roxo", "en": "purple"},
+    {"pt": "laranja", "en": "orange"},
+    {"pt": "rosa", "en": "pink"},
+    {"pt": "branco quente", "en": "warm white"},
+    {"pt": "branco frio", "en": "cool white"},
+    {"pt": "branco", "en": "white"}
+  ],
+  "utterances": {
+    "light_on": [
+      "Liga a {target}",
+      "Acende a {target}",
+      "Pode acender a {target}?",
+      "Ativa a {target}",
+      "Bota a {target} ligada",
+      "acende a {target} por favor",
+      "liga {target}",
+      "acende {target} ai"
+    ],
+    "light_off": [
+      "Apaga a {target}",
+      "Desliga a {target}",
+      "Pode apagar a {target}?",
+      "Desativa a {target}",
+      "Tira a {target} do ar",
+      "apaga {target} por favor",
+      "desliga {target}",
+      "apaga {target} ai"
+    ],
+    "light_brightness": [
+      "Coloca a {target} em {pct} por cento",
+      "Ajusta o brilho da {target} para {pct} por cento",
+      "Deixa a {target} com {pct} por cento de brilho",
+      "Abaixa a {target} pra {pct} por cento",
+      "Sobe a {target} pra {pct} por cento",
+      "bota {target} em {pct} por cento"
+    ],
+    "light_color": [
+      "Deixa a {target} {color_pt}",
+      "Muda a cor da {target} para {color_pt}",
+      "Coloca a {target} na cor {color_pt}",
+      "Pinta a {target} de {color_pt}",
+      "bota a {target} {color_pt}"
+    ],
+    "light_color_brightness": [
+      "Deixa a {target} {color_pt} em {pct} por cento",
+      "Coloca a {target} na cor {color_pt} com brilho em {pct} por cento",
+      "Muda a {target} pra {color_pt} com {pct} por cento"
+    ],
+    "switch_on": [
+      "Liga {target}",
+      "Ativa {target}",
+      "Pode ligar {target}?",
+      "Coloca {target} pra funcionar",
+      "liga {target} ai"
+    ],
+    "switch_off": [
+      "Desliga {target}",
+      "Desativa {target}",
+      "Pode desligar {target}?",
+      "Para {target}",
+      "desliga {target} por favor"
+    ],
+    "media_pause": [
+      "Pausa {target}",
+      "Dá pausa na {target}",
+      "Pode pausar {target}?",
+      "Para o vídeo na {target}"
+    ],
+    "media_unpause": [
+      "Continua {target}",
+      "Dá play na {target}",
+      "Retoma a reprodução na {target}",
+      "Pode despausar {target}?"
+    ],
+    "media_volume": [
+      "Coloca o volume da {target} em {vol}",
+      "Ajusta o som da {target} para {vol} por cento",
+      "Deixa a {target} no volume {vol}",
+      "Bota o volume da {target} em {vol}"
+    ],
+    "climate_temp": [
+      "Coloca {target} em {temp} graus",
+      "Ajusta {target} para {temp} graus",
+      "Deixa {target} nos {temp} graus",
+      "Muda a temperatura do {target} pra {temp}"
+    ],
+    "cover_pos": [
+      "Coloca {target} em {pos} por cento",
+      "Ajusta a abertura da {target} para {pos} por cento",
+      "Deixa {target} aberta em {pos} por cento"
+    ],
+    "fan_speed": [
+      "Coloca {target} em {pct} por cento",
+      "Ajusta a velocidade do {target} para {pct} por cento",
+      "Deixa {target} na velocidade {pct}"
+    ],
+    "scene_on": [
+      "Ativa {target}",
+      "Liga o {target}",
+      "Coloca no {target}",
+      "Executa a cena {target}"
+    ],
+    "datetime": [
+      "Que horas são?",
+      "Me diz a hora agora",
+      "Que dia é hoje?",
+      "Qual a data de hoje?",
+      "Que horas são agora por favor?"
+    ]
+  },
+  "tts_replies": {
+    "on": [
+      "Pronto, {target} ligada.",
+      "{target} acionada.",
+      "Beleza, liguei {target}.",
+      "Feito, {target} já está ligada."
+    ],
+    "off": [
+      "Pronto, {target} desligada.",
+      "{target} apagada.",
+      "Beleza, desliguei {target}.",
+      "Feito, já desliguei {target}."
+    ],
+    "brightness": [
+      "Pronto, brilho da {target} ajustado para {pct} por cento.",
+      "Feito, {target} em {pct} por cento.",
+      "Beleza, coloquei {target} em {pct} por cento de brilho."
+    ],
+    "color": [
+      "Pronto, {target} na cor {color_pt}.",
+      "Feito, mudei {target} para {color_pt}.",
+      "Beleza, deixei {target} {color_pt}."
+    ],
+    "color_brightness": [
+      "Pronto, {target} em {color_pt} com {pct} por cento de brilho.",
+      "Feito, deixei {target} {color_pt} em {pct} por cento."
+    ],
+    "pause": [
+      "Pronto, {target} pausada.",
+      "Pausei {target} para você."
+    ],
+    "unpause": [
+      "Pronto, retomando a reprodução na {target}.",
+      "Beleza, dei play na {target}."
+    ],
+    "volume": [
+      "Volume da {target} ajustado para {vol} por cento.",
+      "Pronto, som da {target} em {vol}."
+    ],
+    "climate": [
+      "Temperatura do {target} ajustada para {temp} graus.",
+      "Pronto, coloquei {target} em {temp} graus."
+    ],
+    "cover": [
+      "Pronto, {target} ajustada para {pos} por cento.",
+      "Feito, deixei {target} em {pos} por cento."
+    ],
+    "fan": [
+      "Pronto, {target} na velocidade {pct} por cento.",
+      "Feito, ajustei {target} para {pct} por cento."
+    ],
+    "scene": [
+      "Pronto, ativei {target}.",
+      "Beleza, {target} ativado."
+    ],
+    "not_found": [
+      "Não encontrei {missing} entre os dispositivos configurados na casa.",
+      "Esse dispositivo não está disponível por aqui no momento.",
+      "Desculpe, não há {missing} cadastrado nesta casa."
+    ]
+  },
+  "missing_devices": [
+    "a máquina de lavar", "a secadora", "o micro-ondas", "a airfryer",
+    "o forno elétrico", "a churrasqueira", "o aquecedor do banheiro",
+    "a fechadura dos fundos", "a cortina do banheiro", "o projetor",
+    "o robô de piscina", "o portão social", "a torneira inteligente",
+    "a luz do sótão", "o alarme da garagem"
+  ],
+  "general_qa_ptbr": [
+    {"u": "Qual é a capital do Canadá?", "a": "A capital do Canadá é Ottawa."},
+    {"u": "Quantos minutos tem duas horas e meia?", "a": "Duas horas e meia têm cento e cinquenta minutos."},
+    {"u": "Qual o maior planeta do sistema solar?", "a": "O maior planeta do sistema solar é Júpiter."},
+    {"u": "Me dá uma dica rápida pra dormir melhor", "a": "Tente reduzir as luzes e evitar telas cerca de trinta minutos antes de deitar."},
+    {"u": "Quanto é 25 por cento de 400?", "a": "Vinte e cinco por cento de quatrocentos é cem."},
+    {"u": "Quem escreveu Dom Casmurro?", "a": "Dom Casmurro foi escrito por Machado de Assis."},
+    {"u": "Qual a fórmula da água?", "a": "A água é formada por dois átomos de hidrogênio e um de oxigênio."},
+    {"u": "Me conta uma curiosidade rápida", "a": "Os polvos têm três corações e o sangue deles é azulado por causa do cobre."},
+    {"u": "Quantos dias tem um ano bissexto?", "a": "Um ano bissexto tem trezentos e sessenta e seis dias."},
+    {"u": "Como converter Celsius para Fahrenheit?", "a": "Multiplique a temperatura em graus Celsius por um vírgula oito e some trinta e dois."},
+    {"u": "Qual é o oceano que banha o Brasil?", "a": "O Brasil é banhado pelo Oceano Atlântico."},
+    {"u": "Me sugere um lanche saudável rápido", "a": "Iogurte natural com banana e aveia ou uma torrada integral com ovo mexido são ótimas opções."},
+    {"u": "Quanto tempo leva pra cozinhar ovo cozido firme?", "a": "Cerca de dez minutos depois que a água começa a ferver."},
+    {"u": "O que significa DNS?", "a": "É o sistema que traduz nomes de sites em endereços numéricos para o computador saber onde conectar."},
+    {"u": "Quantos gramas tem meio quilo?", "a": "Meio quilo tem quinhentos gramas."},
+    {"u": "Qual a velocidade do som no ar?", "a": "A velocidade do som no ar é de aproximadamente trezentos e quarenta e três metros por segundo."},
+    {"u": "Me dá um bom dia animado", "a": "Bom dia! Espero que você tenha um dia ótimo e bem produtivo."},
+    {"u": "Boa noite assistente", "a": "Boa noite! Descanse bem e até amanhã."},
+    {"u": "Obrigado pela ajuda", "a": "Por nada! Sempre que precisar, é só chamar."},
+    {"u": "Quantas horas tem uma semana?", "a": "Uma semana tem cento e sessenta e oito horas."},
+    {"u": "Qual o menor país do mundo?", "a": "O menor país do mundo é o Vaticano."},
+    {"u": "Quanto é 12 vezes 12?", "a": "Doze vezes doze é cento e quarenta e quatro."},
+    {"u": "Me explica rapidinho o que é Wi-Fi cinco giga-hertz", "a": "É uma faixa mais rápida e com menos interferência, mas com alcance menor através de paredes do que a de dois vírgula quatro giga-hertz."},
+    {"u": "Qual a temperatura ideal da geladeira?", "a": "O ideal fica entre três e cinco graus Celsius."},
+    {"u": "Quantos centímetros tem dois metros?", "a": "Dois metros têm duzentos centímetros."},
+    {"u": "Me dá uma ideia de alongamento rápido", "a": "Estique os braços acima da cabeça por vinte segundos e gire os ombros devagar para trás."},
+    {"u": "Qual é a moeda do Japão?", "a": "A moeda do Japão é o iene."},
+    {"u": "Quanto é a raiz quadrada de 81?", "a": "A raiz quadrada de oitenta e um é nove."},
+    {"u": "Por que o céu é azul?", "a": "Porque a atmosfera espalha muito mais a luz azul do sol do que as outras cores."},
+    {"u": "O que é uma VPN?", "a": "É uma rede privada virtual que criptografa sua conexão para acessar redes com mais segurança."}
+  ]
+}
