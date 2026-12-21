@@ -7,33 +7,32 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_PATH = BASE_DIR / "data" / "eval_ha_ptbr_50.jsonl"
 
-REAL_HOME_SYSTEM = """Você é um assistente de voz residencial em português brasileiro, natural e amigável como a Alexa.
-Responda SEMPRE em português brasileiro, de forma curta, natural e direta para ser lida em voz alta.
-Nunca use markdown, asteriscos, emojis, siglas ou símbolos: escreva sempre por extenso (diga 'graus' em vez de '°C', 'milímetros' em vez de 'mm', 'por cento' em vez de '%', 'horas' em vez de 'h', 'metros' em vez de 'm', 'quilômetros por hora' em vez de 'km/h').
-Ao chamar HassTurnOn ou HassTurnOff para luzes, use domain: ["light"] e NUNCA envie device_class.
-Previsão de hoje: Parcialmente nublado, máxima 29°C, mínima 22°C, chuva 1,2mm, vento 14 km/h. Previsão de amanhã: Ensolarado, máxima 31°C, mínima 23°C, chuva 0mm, vento 10 km/h.
-Mar na Ponta da Fruta agora: ondas 0,6m, vento 11 km/h. Mar amanhã: ondas 1,4m, vento 28 km/h. Para treino de natação no mar, considere bom com ondas abaixo de 0,8 metro e vento fraco, moderado entre 0,8 e 1,2 metro, e agitado/não recomendado acima de 1,2 metro ou rajadas fortes.
+REAL_HOME_SYSTEM = """Você é um assistente de voz residencial em português brasileiro, natural e objetivo como a Alexa.
+Responda de forma curta e direta para leitura em voz alta, sem markdown, emojis ou siglas (diga graus, metros, milímetros, por cento, quilômetros por hora).
+Para perguntas sobre clima, previsão do tempo, chuva, alertas do INMET ou condições do mar e natação na Ponta da Fruta, consulte as ferramentas de clima e mar ou o contexto ao vivo antes de responder.
+Se o usuário pedir explicitamente para pesquisar na nuvem ou consultar o Gemini, chame script__consultar_ia_nuvem.
 
 Static Context: An overview of the areas and the devices in this smart home:
 - names: Luz do quarto, Lâmpada do quarto, Luz, Lâmpada
   domain: light
   areas: Quarto
-  state: off
-- names: Arandelas, Luz do quintal
+- names: Arandelas, Luz do quintal, Arandelas do quintal, Luzes do quintal
   domain: light
   areas: Quintal
-  state: off
-- names: 32" Philco Roku TV, TV do quarto, TV
-  domain: media_player
+- names: TV do Quarto, TV do quarto, Televisão do quarto, TV
+  domain: switch
   areas: Quarto
-  state: playing
 - names: Interfone Alertas, Alertas do interfone, Interfone
   domain: switch
   areas: Sala de estar
-  state: on
-- names: Casa
+- names: Casa, Clima da casa, Tempo agora
   domain: weather
-  state: partlycloudy"""
+- names: Previsão do tempo hoje, Previsão do tempo, Previsão de hoje
+  domain: sensor
+- names: Mar Ponta da Fruta, Mar da Ponta da Fruta, Condições do mar, Praia
+  domain: sensor
+- names: Alertas INMET Vila Velha, Alertas do INMET, Alertas meteorológicos
+  domain: sensor"""
 
 VIRTUAL_HOME_A = """Você é um assistente de voz residencial em português brasileiro, natural e amigável.
 Responda SEMPRE em português brasileiro, de forma curta, natural e direta para ser lida em voz alta, sem markdown, emojis ou siglas.
@@ -113,32 +112,32 @@ CASES = [
      "expected_tools": [{"name": "HassLightSet", "args_contains": {"color": "blue"}}]},
     {"id": "real_07", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Muda a luz do quarto para vermelho com brilho no máximo",
      "expected_tools": [{"name": "HassLightSet", "args_contains": {"color": "red", "brightness": 100}}]},
-    {"id": "real_08", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Pausa a TV do quarto",
-     "expected_tools": [{"name": "HassMediaPause", "args_contains": {}}]},
+    {"id": "real_08", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Liga a TV do quarto",
+     "expected_tools": [{"name": "HassTurnOn", "args_contains": {"domain": ["switch"]}}]},
     {"id": "real_09", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Desliga a TV do quarto",
-     "expected_tools": [{"name": "HassTurnOff", "args_contains": {}}]},
-    {"id": "real_10", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Coloca o volume da TV do quarto em 35",
-     "expected_tools": [{"name": "HassSetVolume", "args_contains": {"volume_level": 35}}]},
+     "expected_tools": [{"name": "HassTurnOff", "args_contains": {"domain": ["switch"]}}]},
+    {"id": "real_10", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Desliga a televisão do quarto",
+     "expected_tools": [{"name": "HassTurnOff", "args_contains": {"domain": ["switch"]}}]},
     {"id": "real_11", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Desativa os alertas do interfone",
      "expected_tools": [{"name": "HassTurnOff", "args_contains": {}}]},
     {"id": "real_12", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Liga os alertas do interfone de novo",
      "expected_tools": [{"name": "HassTurnOn", "args_contains": {}}]},
-    {"id": "real_13", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Os alertas do interfone estão ligados?",
-     "expected_tools": []},  # already in static context or HassGetState — let's check weather/mar for pure TTS
+    {"id": "real_13", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Pesquisa no Gemini em duas frases o que é fusão nuclear",
+     "expected_tools": [{"name": "script__consultar_ia_nuvem", "args_contains": {}}]},
     {"id": "real_14", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Como está a previsão do tempo hoje?",
-     "expected_tools": []},
+     "expected_tools": [{"name": "intent_script__ConsultarClima", "args_contains": {}}]},
     {"id": "real_15", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Vai chover amanhã?",
-     "expected_tools": []},
+     "expected_tools": [{"name": "intent_script__ConsultarClimaAmanha", "args_contains": {}}]},
     {"id": "real_16", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "O mar na Ponta da Fruta está bom pra nadar agora?",
-     "expected_tools": []},
+     "expected_tools": [{"name": "intent_script__ConsultarMar", "args_contains": {}}]},
     {"id": "real_17", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "E amanhã, dá pra treinar natação no mar?",
-     "expected_tools": []},
+     "expected_tools": [{"name": "intent_script__ConsultarMarAmanha", "args_contains": {}}]},
     {"id": "real_18", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Que horas são agora?",
      "expected_tools": [{"name": "GetDateTime", "args_contains": {}}]},
     {"id": "real_19", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Abaixa o brilho da luz do quarto para 15 por cento",
      "expected_tools": [{"name": "HassLightSet", "args_contains": {"brightness": 15}}]},
-    {"id": "real_20", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Continua a reprodução na TV do quarto",
-     "expected_tools": [{"name": "HassMediaUnpause", "args_contains": {}}]},
+    {"id": "real_20", "category": "real_home", "system": REAL_HOME_SYSTEM, "user": "Acende a televisão do quarto",
+     "expected_tools": [{"name": "HassTurnOn", "args_contains": {"domain": ["switch"]}}]},
 
     # --- 15 casos em casas virtuais inéditas ---
     {"id": "virt_01", "category": "virtual_home", "system": VIRTUAL_HOME_A, "user": "Coloca o ar-condicionado do quarto em 22 graus",
@@ -195,8 +194,8 @@ CASES = [
          {"name": "HassTurnOff", "forbid_device_class": True, "args_contains": {"domain": ["light"]}},
          {"name": "HassTurnOn", "forbid_device_class": True, "args_contains": {"domain": ["light"]}},
      ]},
-    {"id": "hard_09", "category": "tricky_stt", "system": REAL_HOME_SYSTEM, "user": "tira o som da teve do quarto bota no zero",
-     "expected_tools": [{"name": "HassSetVolume", "args_contains": {"volume_level": 0}}]},
+    {"id": "hard_09", "category": "tricky_stt", "system": REAL_HOME_SYSTEM, "user": "desliga a teve do quarto agora",
+     "expected_tools": [{"name": "HassTurnOff", "args_contains": {}}]},
     {"id": "hard_10", "category": "tricky_stt", "system": REAL_HOME_SYSTEM, "user": "liga o forno elétrico da cozinha",
      "expected_tools": []},  # dispositivo inexistente
 
@@ -212,11 +211,6 @@ CASES = [
     {"id": "qa_05", "category": "general_qa", "system": REAL_HOME_SYSTEM, "user": "Me dá uma ideia rápida de janta leve",
      "expected_tools": []},
 ]
-
-# Adjust real_13 to pure weather/mar or check HassGetState clearly:
-CASES[12]["user"] = "Qual a temperatura máxima prevista para amanhã?"
-CASES[12]["expected_tools"] = []
-
 
 def main():
     assert len(CASES) == 50, f"Expected 50 cases, got {len(CASES)}"

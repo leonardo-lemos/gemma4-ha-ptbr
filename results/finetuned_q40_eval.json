@@ -1,0 +1,1137 @@
+{
+  "summary": {
+    "model": "gemma4-e2b",
+    "endpoint": "http://127.0.0.1:8088/v1",
+    "total": 50,
+    "tool_accuracy_pct": 94.0,
+    "tts_compliance_pct": 100.0,
+    "overall_pass_pct": 94.0,
+    "avg_latency_ms": 4288.2,
+    "median_latency_ms": 3673.7,
+    "avg_completion_tokens": 31.9,
+    "by_category": {
+      "real_home": {
+        "total": 20,
+        "tool_ok": 19,
+        "tts_ok": 20,
+        "both_ok": 19
+      },
+      "virtual_home": {
+        "total": 15,
+        "tool_ok": 15,
+        "tts_ok": 15,
+        "both_ok": 15
+      },
+      "tricky_stt": {
+        "total": 10,
+        "tool_ok": 8,
+        "tts_ok": 10,
+        "both_ok": 8
+      },
+      "general_qa": {
+        "total": 5,
+        "tool_ok": 5,
+        "tts_ok": 5,
+        "both_ok": 5
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "real_01",
+      "category": "real_home",
+      "user": "Liga a luz do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1711,
+      "latency_ms": 19911.6
+    },
+    {
+      "id": "real_02",
+      "category": "real_home",
+      "user": "Apaga a luz do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1712,
+      "latency_ms": 3573.2
+    },
+    {
+      "id": "real_03",
+      "category": "real_home",
+      "user": "Acende as arandelas do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ],
+            "name": "Arandelas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1715,
+      "latency_ms": 3530.9
+    },
+    {
+      "id": "real_04",
+      "category": "real_home",
+      "user": "Desliga as luzes do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ],
+            "name": "Arandelas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1714,
+      "latency_ms": 3498.6
+    },
+    {
+      "id": "real_05",
+      "category": "real_home",
+      "user": "Coloca a luz do quarto em 40 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Quarto",
+            "brightness": 40,
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1718,
+      "latency_ms": 3548.9
+    },
+    {
+      "id": "real_06",
+      "category": "real_home",
+      "user": "Deixa a lâmpada do quarto azul",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Quarto",
+            "color": "blue",
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1715,
+      "latency_ms": 3651.3
+    },
+    {
+      "id": "real_07",
+      "category": "real_home",
+      "user": "Muda a luz do quarto para vermelho com brilho no máximo",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Quarto",
+            "brightness": 100,
+            "color": "red",
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 1719,
+      "latency_ms": 4150.5
+    },
+    {
+      "id": "real_08",
+      "category": "real_home",
+      "user": "Pausa a TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaPause",
+          "arguments": {
+            "area": "Quarto",
+            "name": "32\" Philco Roku TV"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 29,
+      "prompt_tokens": 1712,
+      "latency_ms": 3271.4
+    },
+    {
+      "id": "real_09",
+      "category": "real_home",
+      "user": "Desliga a TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "media_player"
+            ],
+            "name": "32\" Philco Roku TV"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 37,
+      "prompt_tokens": 1712,
+      "latency_ms": 4000.6
+    },
+    {
+      "id": "real_10",
+      "category": "real_home",
+      "user": "Coloca o volume da TV do quarto em 35",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "area": "Quarto",
+            "name": "32\" Philco Roku TV",
+            "volume_level": 35
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 36,
+      "prompt_tokens": 1718,
+      "latency_ms": 4115.9
+    },
+    {
+      "id": "real_11",
+      "category": "real_home",
+      "user": "Desativa os alertas do interfone",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ],
+            "name": "Interfone Alertas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 33,
+      "prompt_tokens": 1713,
+      "latency_ms": 3683.2
+    },
+    {
+      "id": "real_12",
+      "category": "real_home",
+      "user": "Liga os alertas do interfone de novo",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ],
+            "name": "Interfone Alertas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 33,
+      "prompt_tokens": 1714,
+      "latency_ms": 3745.8
+    },
+    {
+      "id": "real_13",
+      "category": "real_home",
+      "user": "Qual a temperatura máxima prevista para amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã a previsão é de tempo ensolarado, variando de 23 a 31 graus.",
+      "completion_tokens": 26,
+      "prompt_tokens": 1716,
+      "latency_ms": 3030.1
+    },
+    {
+      "id": "real_14",
+      "category": "real_home",
+      "user": "Como está a previsão do tempo hoje?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Hoje o tempo fica parcialmente nublado, com mínima de 22 e máxima de 29 graus, com previsão de 1,2 milímetros de chuva e vento de 14 quilômetros por hora.",
+      "completion_tokens": 46,
+      "prompt_tokens": 1714,
+      "latency_ms": 5080.1
+    },
+    {
+      "id": "real_15",
+      "category": "real_home",
+      "user": "Vai chover amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã a previsão é de tempo ensolarado, variando de 23 a 31 graus, sem chuva prevista e vento de 10 quilômetros por hora.",
+      "completion_tokens": 41,
+      "prompt_tokens": 1713,
+      "latency_ms": 4544.7
+    },
+    {
+      "id": "real_16",
+      "category": "real_home",
+      "user": "O mar na Ponta da Fruta está bom pra nadar agora?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "O mar na Ponta da Fruta está agitado e não recomendado para treino de natação, com ondas de 0,6 metro e vento de 11 quilômetros por hora.",
+      "completion_tokens": 41,
+      "prompt_tokens": 1721,
+      "latency_ms": 4611.6
+    },
+    {
+      "id": "real_17",
+      "category": "real_home",
+      "user": "E amanhã, dá pra treinar natação no mar?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã o mar na Ponta da Fruta vai ficar agitado e não recomendado para treino de natação, com ondas de 1,4 metros e vento de 28 quilômetros por hora.",
+      "completion_tokens": 46,
+      "prompt_tokens": 1720,
+      "latency_ms": 5126.5
+    },
+    {
+      "id": "real_18",
+      "category": "real_home",
+      "user": "Que horas são agora?",
+      "tool_ok": false,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:GetDateTime"
+      ],
+      "actual_calls": [],
+      "content": "Agora são 14 horas e 35 minutos.",
+      "completion_tokens": 13,
+      "prompt_tokens": 1711,
+      "latency_ms": 1583.7
+    },
+    {
+      "id": "real_19",
+      "category": "real_home",
+      "user": "Abaixa o brilho da luz do quarto para 15 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Quarto",
+            "brightness": 15,
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1722,
+      "latency_ms": 3634.0
+    },
+    {
+      "id": "real_20",
+      "category": "real_home",
+      "user": "Continua a reprodução na TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "area": "Quarto",
+            "name": "32\" Philco Roku TV"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 1715,
+      "latency_ms": 3412.8
+    },
+    {
+      "id": "virt_01",
+      "category": "virtual_home",
+      "user": "Coloca o ar-condicionado do quarto em 22 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "area": "Quarto",
+            "name": "Ar-condicionado do quarto",
+            "temperature": 22
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1460,
+      "latency_ms": 6330.1
+    },
+    {
+      "id": "virt_02",
+      "category": "virtual_home",
+      "user": "Fecha a persiana da sala pela metade",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "area": "Sala",
+            "name": "Persiana da sala",
+            "position": 50
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 1454,
+      "latency_ms": 3405.4
+    },
+    {
+      "id": "virt_03",
+      "category": "virtual_home",
+      "user": "Coloca o ventilador do escritório em 80 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassFanSetSpeed",
+          "arguments": {
+            "area": "Escritório",
+            "name": "Ventilador do escritório",
+            "percentage": 80
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1459,
+      "latency_ms": 3862.8
+    },
+    {
+      "id": "virt_04",
+      "category": "virtual_home",
+      "user": "Desliga o abajur da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Sala",
+            "domain": [
+              "light"
+            ],
+            "name": "Abajur da sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1454,
+      "latency_ms": 3465.8
+    },
+    {
+      "id": "virt_05",
+      "category": "virtual_home",
+      "user": "Acende a fita LED da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Cozinha",
+            "domain": [
+              "light"
+            ],
+            "name": "Fita LED da cozinha"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1454,
+      "latency_ms": 3795.2
+    },
+    {
+      "id": "virt_06",
+      "category": "virtual_home",
+      "user": "Coloca a fita LED da cozinha em verde",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Cozinha",
+            "color": "green",
+            "name": "Fita LED da cozinha"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1456,
+      "latency_ms": 3764.0
+    },
+    {
+      "id": "virt_07",
+      "category": "virtual_home",
+      "user": "Desliga o ventilador do escritório",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Escritório",
+            "domain": [
+              "fan"
+            ],
+            "name": "Ventilador do escritório"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1453,
+      "latency_ms": 3725.8
+    },
+    {
+      "id": "virt_08",
+      "category": "virtual_home",
+      "user": "Liga o ar do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "climate"
+            ],
+            "name": "Ar-condicionado do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 1451,
+      "latency_ms": 3729.6
+    },
+    {
+      "id": "virt_09",
+      "category": "virtual_home",
+      "user": "Acende a luz da varanda",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Varanda",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz da varanda"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 33,
+      "prompt_tokens": 1426,
+      "latency_ms": 5316.1
+    },
+    {
+      "id": "virt_10",
+      "category": "virtual_home",
+      "user": "Apaga a luz da garagem",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Garagem",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz da garagem"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1425,
+      "latency_ms": 3520.0
+    },
+    {
+      "id": "virt_11",
+      "category": "virtual_home",
+      "user": "Dá play no som da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "area": "Sala",
+            "name": "Som da sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 25,
+      "prompt_tokens": 1426,
+      "latency_ms": 2815.8
+    },
+    {
+      "id": "virt_12",
+      "category": "virtual_home",
+      "user": "Ativa o modo cinema",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Sala",
+            "domain": [
+              "scene"
+            ],
+            "name": "Modo cinema"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 1424,
+      "latency_ms": 3337.8
+    },
+    {
+      "id": "virt_13",
+      "category": "virtual_home",
+      "user": "Liga a cafeteira da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Cozinha",
+            "domain": [
+              "switch"
+            ],
+            "name": "Tomada da cafeteira"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 35,
+      "prompt_tokens": 1426,
+      "latency_ms": 3863.1
+    },
+    {
+      "id": "virt_14",
+      "category": "virtual_home",
+      "user": "Ajusta o ar do escritório para 24 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "area": "Escritório",
+            "name": "Ar-condicionado do escritório",
+            "temperature": 24
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 35,
+      "prompt_tokens": 1431,
+      "latency_ms": 3946.5
+    },
+    {
+      "id": "virt_15",
+      "category": "virtual_home",
+      "user": "Aumenta o volume da caixa de som para 70",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "area": "Sala",
+            "name": "Som da sala",
+            "volume_level": 70
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1432,
+      "latency_ms": 3530.5
+    },
+    {
+      "id": "hard_01",
+      "category": "tricky_stt",
+      "user": "apaga a lus do quarto e liga as arandela",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz do quarto"
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ],
+            "name": "Arandelas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 62,
+      "prompt_tokens": 1718,
+      "latency_ms": 11850.8
+    },
+    {
+      "id": "hard_02",
+      "category": "tricky_stt",
+      "user": "bota a lampada do quarto no roxo cinquenta por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "area": "Quarto",
+            "brightness": 50,
+            "color": "purple",
+            "name": "Luz do quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 37,
+      "prompt_tokens": 1720,
+      "latency_ms": 4207.0
+    },
+    {
+      "id": "hard_03",
+      "category": "tricky_stt",
+      "user": "desliga os alerta do interfon",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ],
+            "name": "Interfone Alertas"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 33,
+      "prompt_tokens": 1713,
+      "latency_ms": 3664.2
+    },
+    {
+      "id": "hard_04",
+      "category": "tricky_stt",
+      "user": "Liga a máquina de lavar",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei a máquina de lavar entre os dispositivos configurados na casa.",
+      "completion_tokens": 16,
+      "prompt_tokens": 1711,
+      "latency_ms": 1931.2
+    },
+    {
+      "id": "hard_05",
+      "category": "tricky_stt",
+      "user": "Fecha a cortina da sala",
+      "tool_ok": false,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "unexpected_tool_calls:['HassSetPosition']",
+        "empty_response"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "area": "Sala de estar",
+            "name": "Cortina da sala",
+            "position": 0
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1712,
+      "latency_ms": 3472.7
+    },
+    {
+      "id": "hard_06",
+      "category": "tricky_stt",
+      "user": "Coloca o ar-condicionado em 20 graus",
+      "tool_ok": false,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "unexpected_tool_calls:['HassClimateSetTemperature']",
+        "empty_response"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "area": "Quarto",
+            "name": "Ar-condicionado",
+            "temperature": 20
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 32,
+      "prompt_tokens": 1718,
+      "latency_ms": 3691.5
+    },
+    {
+      "id": "hard_07",
+      "category": "tricky_stt",
+      "user": "abre a persiana da sala toda",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "area": "Sala",
+            "name": "Persiana da sala",
+            "position": 100
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 1453,
+      "latency_ms": 5928.0
+    },
+    {
+      "id": "hard_08",
+      "category": "tricky_stt",
+      "user": "apaga a garagem e acende a varanda",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Garagem",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz da garagem"
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Varanda",
+            "domain": [
+              "light"
+            ],
+            "name": "Luz da varanda"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 64,
+      "prompt_tokens": 1429,
+      "latency_ms": 8526.9
+    },
+    {
+      "id": "hard_09",
+      "category": "tricky_stt",
+      "user": "tira o som da teve do quarto bota no zero",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "area": "Quarto",
+            "name": "32\" Philco Roku TV",
+            "volume_level": 0
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 35,
+      "prompt_tokens": 1718,
+      "latency_ms": 9068.0
+    },
+    {
+      "id": "hard_10",
+      "category": "tricky_stt",
+      "user": "liga o forno elétrico da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Esse dispositivo não está disponível por aqui no momento.",
+      "completion_tokens": 11,
+      "prompt_tokens": 1713,
+      "latency_ms": 1399.7
+    },
+    {
+      "id": "qa_01",
+      "category": "general_qa",
+      "user": "Qual é a capital da Austrália?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "A capital da Austrália é Canberra.",
+      "completion_tokens": 9,
+      "prompt_tokens": 1714,
+      "latency_ms": 1236.4
+    },
+    {
+      "id": "qa_02",
+      "category": "general_qa",
+      "user": "Quantos metros tem um quilômetro e meio?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Um quilômetro e meio tem cento e cinquenta metros.",
+      "completion_tokens": 14,
+      "prompt_tokens": 1717,
+      "latency_ms": 1784.5
+    },
+    {
+      "id": "qa_03",
+      "category": "general_qa",
+      "user": "Me explica rapidinho o que é um endereço IP",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "É o identificador numérico único que dá um endereço a cada dispositivo conectado a uma rede, como seu computador ou celular.",
+      "completion_tokens": 26,
+      "prompt_tokens": 1716,
+      "latency_ms": 3068.6
+    },
+    {
+      "id": "qa_04",
+      "category": "general_qa",
+      "user": "Quanto é 15 por cento de 200?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Quinze por cento de duzentos é trinta.",
+      "completion_tokens": 13,
+      "prompt_tokens": 1719,
+      "latency_ms": 1725.8
+    },
+    {
+      "id": "qa_05",
+      "category": "general_qa",
+      "user": "Me dá uma ideia rápida de janta leve",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Iogurte natural com banana ou uma torrada integral com ovo mexido são ótimas opções leves.",
+      "completion_tokens": 23,
+      "prompt_tokens": 1715,
+      "latency_ms": 2741.7
+    }
+  ]
+}

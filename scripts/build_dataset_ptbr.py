@@ -78,8 +78,8 @@ def build_virtual_home(rng: random.Random, banks: dict, include_real_home: bool 
     if include_real_home:
         devices.extend([
             {"name": "Luz do quarto", "aliases": ["Lâmpada do quarto", "Luz", "Lâmpada"], "domain": "light", "area": "Quarto", "state": rng.choice(["on", "off"]), "rgb": True},
-            {"name": "Arandelas", "aliases": ["Luz do quintal"], "domain": "light", "area": "Quintal", "state": rng.choice(["on", "off"]), "rgb": False},
-            {"name": '32" Philco Roku TV', "aliases": ["TV do quarto", "TV"], "domain": "media_player", "area": "Quarto", "state": rng.choice(["playing", "paused", "off"])},
+            {"name": "Arandelas", "aliases": ["Luz do quintal", "Arandelas do quintal", "Luzes do quintal"], "domain": "light", "area": "Quintal", "state": rng.choice(["on", "off"]), "rgb": False},
+            {"name": "TV do Quarto", "aliases": ["TV do quarto", "Televisão do quarto", "TV"], "domain": "switch", "area": "Quarto", "state": rng.choice(["on", "off"])},
             {"name": "Interfone Alertas", "aliases": ["Alertas do interfone", "Interfone"], "domain": "switch", "area": "Sala de estar", "state": rng.choice(["on", "off"])},
         ])
         return devices
@@ -400,10 +400,40 @@ def generate_weather_sea_example(rng: random.Random, banks: dict) -> dict:
 
 
 def generate_negative_example(rng: random.Random, banks: dict) -> dict:
-    devices = build_virtual_home(rng, banks, include_real_home=rng.random() < 0.4)
-    missing = rng.choice(banks["missing_devices"])
-    verb = rng.choice(["Liga", "Desliga", "Abre", "Fecha", "Ativa"])
-    user_msg = f"{verb} {missing}"
+    include_real = rng.random() < 0.55
+    devices = build_virtual_home(rng, banks, include_real_home=include_real)
+    present_domains = {d["domain"] for d in devices}
+
+    # 50% de chance de gerar recusa parametrizada para domínios ausentes (ex.: climate/cover/fan/media_player)
+    domain_negatives = []
+    if "climate" not in present_domains:
+        t = rng.randint(18, 25)
+        domain_negatives.extend([
+            (f"Coloca o ar-condicionado do quarto em {t} graus", "o ar-condicionado"),
+            (f"Ajusta o ar-condicionado da sala para {t} graus", "o ar-condicionado"),
+            ("Liga o ar-condicionado do escritório", "o ar-condicionado"),
+        ])
+    if "cover" not in present_domains:
+        p = rng.choice([25, 50, 75, 100])
+        domain_negatives.extend([
+            ("Abre a persiana do quarto", "a persiana"),
+            (f"Coloca a cortina da sala em {p} por cento", "a cortina"),
+            ("Fecha a persiana do escritório", "a persiana"),
+        ])
+    if "fan" not in present_domains:
+        p = rng.choice([30, 50, 80])
+        domain_negatives.extend([
+            (f"Coloca o ventilador da sala em {p} por cento", "o ventilador"),
+            ("Liga o ventilador do quarto", "o ventilador"),
+        ])
+
+    if domain_negatives and rng.random() < 0.55:
+        user_msg, missing = rng.choice(domain_negatives)
+    else:
+        missing = rng.choice(banks["missing_devices"])
+        verb = rng.choice(["Liga", "Desliga", "Abre", "Fecha", "Ativa"])
+        user_msg = f"{verb} {missing}"
+
     reply = rng.choice(banks["tts_replies"]["not_found"]).format(missing=missing)
     return {
         "category": "negative_refusal",
@@ -435,6 +465,150 @@ def generate_datetime_example(rng: random.Random, banks: dict) -> dict:
             {"role": "assistant", "tool_calls": [{"id": tc_id, "type": "function", "function": {"name": "GetDateTime", "arguments": {}}}]},
             {"role": "tool", "tool_call_id": tc_id, "name": "GetDateTime", "content": json.dumps({"time": f"{h:02d}:{m:02d}", "date": f"{day} de {month}"}, ensure_ascii=False)},
             {"role": "assistant", "content": reply},
+        ],
+    }
+
+
+def generate_weather_sea_tool_example(rng: random.Random, banks: dict) -> dict:
+    """Exemplos com prompt 100% estático chamando intent_script__Consultar{Clima,Mar}*."""
+    devices = build_virtual_home(rng, banks, include_real_home=rng.random() < 0.75)
+    sys_prompt = make_system_prompt(rng, banks, devices)
+
+    temp_now = rng.randint(20, 32)
+    tmin = rng.randint(18, min(24, temp_now))
+    tmax = rng.randint(max(temp_now, 26), 36)
+    rain = rng.choice([0.0, 0.0, 0.0, 1.5, 4.2, 12.0])
+    cond = rng.choice(["ensolarado", "parcialmente nublado", "nublado", "com previsão de chuva"])
+    alerta = rng.choice(["nenhum alerta ativo", "nenhum alerta ativo", "hoje: alerta amarelo de chuvas intensas", "hoje: alerta laranja de vendaval"])
+
+    wave = round(rng.uniform(0.3, 1.9), 1)
+    wind = rng.randint(6, 32)
+    per = rng.randint(6, 13)
+    agua = rng.randint(22, 27)
+    verdict = "agitado e não recomendado para natação" if (wave > 1.2 or wind >= 25) else ("moderado para natação" if wave > 0.8 else "bom para natação")
+
+    kind = rng.choice(["clima_hoje", "clima_amanha", "mar_hoje", "mar_amanha"])
+    tc_id = f"call_{rng.randint(1000, 9999)}"
+
+    if kind == "clima_hoje":
+        tool_name = "intent_script__ConsultarClima"
+        user_msg = rng.choice([
+            "Será que vai fazer calor hoje?",
+            "Preciso levar guarda-chuva se eu sair agora?",
+            "Como tá o clima aqui fora hoje?",
+            "Tem algum alerta meteorológico em Vila Velha hoje?",
+            "Qual a temperatura atual e a previsão de hoje?",
+            "Vai chover hoje por aqui?",
+        ])
+        chuva_txt = f"acumulado de {fmt_pt_num(rain)} milímetros de chuva" if rain > 0 else "sem previsão de chuva"
+        speech = f"Agora faz {temp_now} graus, {cond}, mínima de {tmin} e máxima de {tmax} graus, {chuva_txt}."
+        if alerta != "nenhum alerta ativo":
+            speech += f" Atenção: {alerta}."
+        reply = speech
+    elif kind == "clima_amanha":
+        tool_name = "intent_script__ConsultarClimaAmanha"
+        user_msg = rng.choice([
+            "Como vai ficar o tempo amanhã?",
+            "Será que vai chover amanhã cedo?",
+            "Qual a previsão do tempo para amanhã?",
+            "Amanhã vai fazer muito calor?",
+            "Qual a máxima e a mínima previstas para amanhã?",
+        ])
+        chuva_txt = f"acumulado de {fmt_pt_num(rain)} milímetros de chuva" if rain > 0 else "sem previsão de chuva"
+        speech = f"Para amanhã, a previsão é de tempo {cond}, mínima de {tmin} e máxima de {tmax} graus, {chuva_txt}."
+        reply = speech
+    elif kind == "mar_hoje":
+        tool_name = "intent_script__ConsultarMar"
+        user_msg = rng.choice([
+            "Será que vale a pena ir nadar na Ponta da Fruta agora?",
+            "Como estão as condições do mar hoje para natação?",
+            "O mar na Ponta da Fruta está calmo ou agitado agora?",
+            "Qual a altura das ondas e o vento na praia hoje?",
+            "Dá pra fazer um treino de natação no mar hoje?",
+        ])
+        speech = f"Na Ponta da Fruta, o mar agora está {verdict}, ondas de {fmt_pt_num(wave)} metros com período de {per} segundos, água a {agua} graus e vento de {wind} quilômetros por hora."
+        reply = speech
+    else:
+        tool_name = "intent_script__ConsultarMarAmanha"
+        user_msg = rng.choice([
+            "Amanhã o mar vai estar bom para natação?",
+            "Como vão ficar as ondas na Ponta da Fruta amanhã?",
+            "Qual a previsão de mar e vento para amanhã?",
+            "Será que dá para nadar na praia amanhã cedo?",
+        ])
+        speech = f"Para amanhã na Ponta da Fruta, a previsão é de ondas de até {fmt_pt_num(wave)} metros e vento de até {wind} quilômetros por hora."
+        reply = speech
+
+    if rng.random() < 0.2:
+        user_msg = add_stt_noise(user_msg, rng)
+
+    return {
+        "category": "weather_sea_tool",
+        "messages": [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": user_msg},
+            {"role": "assistant", "tool_calls": [{"id": tc_id, "type": "function", "function": {"name": tool_name, "arguments": {}}}]},
+            {"role": "tool", "tool_call_id": tc_id, "name": tool_name, "content": json.dumps({"speech": {"plain": {"speech": speech}}}, ensure_ascii=False)},
+            {"role": "assistant", "content": reply},
+        ],
+    }
+
+
+CLOUD_QA_BANK = [
+    ("o que é computação quântica", "A computação quântica usa qubits que podem representar zero e um ao mesmo tempo. Isso permite resolver certos cálculos complexos muito mais rápido do que computadores comuns."),
+    ("como funcionam os buracos negros", "Buracos negros são regiões do espaço com gravidade tão intensa que nem a luz consegue escapar. Eles costumam se formar quando estrelas muito massivas entram em colapso."),
+    ("qual a diferença entre TCP e UDP", "O TCP garante que todos os pacotes cheguem em ordem e sem perdas, sendo ideal para páginas web. Já o UDP prioriza velocidade sem confirmação de entrega, muito usado em chamadas de voz e jogos."),
+    ("como funciona a fotossíntese", "Na fotossíntese, as plantas usam luz solar, água e gás carbônico para produzir glicose e liberar oxigênio. Esse processo ocorre principalmente nos cloroplastos das folhas."),
+    ("o que é a teoria da relatividade geral", "A relatividade geral de Einstein explica a gravidade como a curvatura do espaço e do tempo causada pela massa e pela energia. Ela prevê fenômenos como buracos negros e ondas gravitacionais."),
+    ("como funcionam as vacinas de RNA mensageiro", "Vacinas de RNA mensageiro entregam instruções temporárias para as células produzirem uma proteína inofensiva do vírus. Com isso, o sistema imunológico aprende a se defender sem precisar do vírus inteiro."),
+    ("o que causa a aurora boreal", "A aurora boreal surge quando partículas carregadas do vento solar colidem com gases da alta atmosfera perto dos polos magnéticos da Terra. Essas colisões liberam luz colorida no céu noturno."),
+    ("como funciona o protocolo DNS", "O DNS traduz nomes de sites fáceis de lembrar em endereços numéricos que os servidores entendem. Sem ele, seria preciso digitar números de IP para acessar cada página na internet."),
+    ("por que o céu é azul", "A luz do sol se espalha ao atravessar a atmosfera da Terra, e os comprimentos de onda azuis se espalham muito mais do que os vermelhos. Por isso enxergamos o céu azul durante o dia."),
+    ("como funciona a energia geotérmica", "A energia geotérmica aproveita o calor natural armazenado no interior da Terra para aquecer água e gerar vapor. Esse vapor movimenta turbinas que produzem eletricidade de forma contínua."),
+    ("o que é um banco de dados vetorial", "Um banco de dados vetorial armazena representações numéricas de textos ou imagens para buscar itens por similaridade de significado. Ele é muito usado em sistemas de inteligência artificial e busca semântica."),
+    ("como funciona a criptografia de ponta a ponta", "Na criptografia de ponta a ponta, a mensagem é embaralhada no aparelho de quem envia e só pode ser decifrada no aparelho de quem recebe. Nem o servidor intermediário consegue ler o conteúdo."),
+    ("o que é efeito estufa", "O efeito estufa é o processo natural em que gases da atmosfera retêm parte do calor do sol, mantendo o planeta aquecido. O excesso desses gases intensifica o aquecimento global."),
+    ("como funciona um motor elétrico", "Um motor elétrico converte energia elétrica em movimento usando a interação entre campos magnéticos e correntes elétricas. Essa força faz o rotor girar de forma silenciosa e eficiente."),
+    ("o que são exoplanetas", "Exoplanetas são planetas que orbitam estrelas fora do nosso Sistema Solar. Astrônomos já descobriram milhares deles observando pequenas quedas no brilho das estrelas."),
+    ("como funciona o Wi-Fi", "O Wi-Fi transmite dados sem fio por meio de ondas de rádio entre o roteador e os dispositivos conectados. Ele opera principalmente nas faixas de dois vírgula quatro e cinco gigahertz."),
+]
+
+
+def generate_cloud_delegation_example(rng: random.Random, banks: dict) -> dict:
+    """Exemplos de delegação explícita para script__consultar_ia_nuvem (Gemini)."""
+    devices = build_virtual_home(rng, banks, include_real_home=rng.random() < 0.7)
+    sys_prompt = make_system_prompt(rng, banks, devices)
+    topic, answer = rng.choice(CLOUD_QA_BANK)
+    prefix = rng.choice([
+        "Pesquisa na nuvem",
+        "Consulta no Gemini",
+        "Pergunta pro Gemini",
+        "Pesquise na nuvem para mim",
+        "Usa o Gemini para explicar",
+        "Consulta na nuvem e me explica",
+    ])
+    user_msg = f"{prefix} {topic}"
+    if rng.random() < 0.15:
+        user_msg = add_stt_noise(user_msg, rng)
+    tc_id = f"call_{rng.randint(1000, 9999)}"
+    pergunta_arg = f"Explique {topic}" if not topic.startswith(("o que", "como", "qual", "por que")) else topic.capitalize()
+
+    return {
+        "category": "cloud_delegation",
+        "messages": [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": user_msg},
+            {
+                "role": "assistant",
+                "tool_calls": [{"id": tc_id, "type": "function", "function": {"name": "script__consultar_ia_nuvem", "arguments": {"pergunta": pergunta_arg}}}],
+            },
+            {
+                "role": "tool",
+                "tool_call_id": tc_id,
+                "name": "script__consultar_ia_nuvem",
+                "content": json.dumps({"result": {"resposta": answer}}, ensure_ascii=False),
+            },
+            {"role": "assistant", "content": answer},
         ],
     }
 
@@ -502,19 +676,25 @@ def main():
         if ex:
             raw_examples.append(ex)
 
-    # 3) ~300 weather + Ponta da Fruta sea/swim TTS examples
-    for _ in range(300):
+    # 3) ~120 inline weather + Ponta da Fruta sea/swim TTS examples + ~240 static-prompt tool examples
+    for _ in range(120):
         raw_examples.append(generate_weather_sea_example(rng, banks))
+    for _ in range(240):
+        raw_examples.append(generate_weather_sea_tool_example(rng, banks))
 
     # 4) ~100 datetime examples
     for _ in range(100):
         raw_examples.append(generate_datetime_example(rng, banks))
 
-    # 5) ~180 negative refusal examples
-    for _ in range(180):
+    # 5) ~260 negative refusal examples (including missing climate/cover/fan domains)
+    for _ in range(260):
         raw_examples.append(generate_negative_example(rng, banks))
 
-    # 6) ~180 general pt-BR QA anchor examples (varied home prompts)
+    # 6) ~120 explicit cloud delegation examples (script__consultar_ia_nuvem)
+    for _ in range(120):
+        raw_examples.append(generate_cloud_delegation_example(rng, banks))
+
+    # 7) ~180 general pt-BR QA anchor examples (varied home prompts, sem chamar nuvem)
     qa_pool = banks["general_qa_ptbr"]
     for i in range(180):
         raw_examples.append(generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))

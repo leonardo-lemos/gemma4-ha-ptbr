@@ -20,7 +20,7 @@ HEALTH_URL="http://127.0.0.1:8088/health"
 restart_and_wait() {
   echo "[deploy] Reiniciando sessão tmux 'llm' no S20 FE..."
   adb -s "$SERIAL" shell "run-as com.termux /data/data/com.termux/files/usr/bin/tmux kill-session -t llm 2>/dev/null || true"
-  adb -s "$SERIAL" shell "pkill -f llama-server 2>/dev/null || true"
+  adb -s "$SERIAL" shell "run-as com.termux pkill -x llama-server 2>/dev/null || true"
   sleep 2
   adb -s "$SERIAL" shell "run-as com.termux env HOME=$TERMUX_HOME PREFIX=/data/data/com.termux/files/usr PATH=/data/data/com.termux/files/usr/bin:/system/bin LD_LIBRARY_PATH=/data/data/com.termux/files/usr/lib TMPDIR=/data/data/com.termux/files/usr/tmp ${TERMUX_HOME}/.termux/boot/start_llm.sh"
 
@@ -61,7 +61,7 @@ echo "[deploy] Enviando ${FILENAME} via ADB..."
 adb -s "$SERIAL" push "$LOCAL_GGUF" "$TMP_SD"
 
 echo "[deploy] Movendo para ${TARGET_PATH} dentro do Termux..."
-adb -s "$SERIAL" shell "run-as com.termux cp '$TMP_SD' '$TARGET_PATH'"
+adb -s "$SERIAL" shell "cat '$TMP_SD' | run-as com.termux sh -c 'cat > \"$TARGET_PATH\"'"
 adb -s "$SERIAL" shell "rm -f '$TMP_SD'"
 
 echo "[deploy] Criando backup de start_llm.sh (se ainda não existir)..."

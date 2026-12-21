@@ -254,5 +254,66 @@
         "properties": {}
       }
     }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "intent_script__ConsultarClima",
+      "description": "Consulta a temperatura atual, a previsão do tempo de hoje e alertas meteorológicos ativos do INMET em Vila Velha.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "intent_script__ConsultarClimaAmanha",
+      "description": "Consulta a previsão do tempo para amanhã e eventuais alertas futuros do INMET.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "intent_script__ConsultarMar",
+      "description": "Consulta as condições atuais do mar, ondas, vento e classificação para natação na Ponta da Fruta hoje e nas próximas horas.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "intent_script__ConsultarMarAmanha",
+      "description": "Consulta a previsão de ondas e vento do mar na Ponta da Fruta para amanhã.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__consultar_ia_nuvem",
+      "description": "Consulta o modelo avançado Google Gemini na nuvem SOMENTE quando o usuário pedir explicitamente para pesquisar na nuvem, consultar o Gemini ou explicar um tema complexo de conhecimento geral. Nunca use para controlar a casa, timers, clima local ou condições do mar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pergunta": {
+            "type": "string",
+            "description": "Pergunta completa do usuário em português"
+          }
+        },
+        "required": ["pergunta"]
+      }
+    }
   }
 ]
