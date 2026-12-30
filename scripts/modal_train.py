@@ -46,15 +46,14 @@ hf_vol = modal.Volume.from_name(HF_CACHE_VOL_NAME, create_if_missing=True)
 OUT_MOUNT = "/vol/output"
 HF_CACHE_MOUNT = "/vol/hf_cache"
 
-# Base CUDA devel image + llama.cpp pré-compilado para L4 (sm_89) e A10G (sm_86)
+# Imagem leve Python 3.11 + llama.cpp CPU pré-compilado (~20s de build; PyTorch/Unsloth já trazem CUDA runtime)
 base_image = (
-    modal.Image.from_registry("nvidia/cuda:12.4.1-devel-ubuntu22.04", add_python="3.11")
+    modal.Image.debian_slim(python_version="3.11")
     .apt_install("git", "cmake", "build-essential", "ninja-build", "curl")
     .run_commands(
         "git clone --depth 1 https://github.com/ggml-org/llama.cpp /opt/llama.cpp",
         "cmake -B /opt/llama.cpp/build -S /opt/llama.cpp -G Ninja "
-        "-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='80;86;89' -DLLAMA_CURL=OFF "
-        "-DCMAKE_EXE_LINKER_FLAGS='-Wl,-rpath-link,/usr/local/cuda/lib64/stubs'",
+        "-DGGML_CUDA=OFF -DLLAMA_CURL=OFF",
         "cmake --build /opt/llama.cpp/build --target llama-imatrix llama-quantize -j$(nproc)",
     )
     .pip_install("gguf", "sentencepiece", "protobuf", "huggingface_hub")
@@ -134,6 +133,7 @@ def _patch_eos_control_token(path: str) -> None:
 @app.function(
     image=gemma4_image,
     gpu="L4",
+    cpu=8.0,
     timeout=3600,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
@@ -247,8 +247,8 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
             "-m", f16_path,
             "-f", f"{data_dir}/imatrix_calib_ptbr.txt",
             "-o", imatrix_path,
-            "-ngl", "99",
-            "--chunks", "80",
+            "-t", "8",
+            "--chunks", "60",
         ]
     )
 
@@ -280,6 +280,7 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
 @app.function(
     image=lfm3_image,
     gpu="L4",
+    cpu=8.0,
     timeout=3600,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
@@ -444,8 +445,8 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
             "-m", f16_path,
             "-f", f"{data_dir}/lfm3_imatrix_calib_ptbr.txt",
             "-o", imatrix_path,
-            "-ngl", "99",
-            "--chunks", "80",
+            "-t", "8",
+            "--chunks", "60",
         ]
     )
 
