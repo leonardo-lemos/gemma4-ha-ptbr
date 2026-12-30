@@ -463,14 +463,14 @@ CASES = [
                     {"ondas": "1.9 m", "vento": "34 km/h", "classificacao": "Ruim - mar agitado, não recomendado"}),
      ],
      "expected_tools": [], "max_words": 55,
-     "answer_contains_all_groups": [["1,9", "1.9", "um virgula nove"], ["34", "trinta e quatro"], ["ruim", "agitado", "nao recomendado"]]},
+     "answer_contains_all_groups": [["1,9", "1.9", "um virgula nove", "1 virgula 9", "1 metro e 90", "um metro e noventa"], ["34", "trinta e quatro"], ["ruim", "agitado", "nao recomendado"]]},
     {"id": "tts_05", "category": "tool_grounding_tts", "system": REAL_HOME_SYSTEM,
      "messages": [
          {"role": "user", "content": "Que horas são agora?"},
          *tool_turn("c1", "GetDateTime", {}, {"date": "2026-12-29", "time": "19:42", "weekday": "terça-feira"}),
      ],
      "expected_tools": [], "max_words": 35,
-     "answer_contains_all_groups": [["19", "sete"], ["42", "quarenta e dois"]]},
+     "answer_contains_all_groups": [["19", "dezenove", "sete"], ["42", "quarenta e dois"]]},
     {"id": "tts_06", "category": "tool_grounding_tts", "system": REAL_HOME_SYSTEM,
      "messages": [
          {"role": "user", "content": "A luz do quarto está ligada?"},
@@ -520,7 +520,7 @@ CASES = [
          }),
      ],
      "expected_tools": [], "max_words": 50,
-     "answer_contains_all_groups": [["luz do quarto", "luz"], ["tv"]]},
+     "answer_contains_all_groups": [["luz do quarto", "luz"], ["tv", "televisao"]]},
     {"id": "tts_12", "category": "tool_grounding_tts", "system": REAL_HOME_SYSTEM,
      "messages": [
          {"role": "user", "content": "Quanto de chuva está previsto para hoje?"},
@@ -528,7 +528,7 @@ CASES = [
                     {"temperatura_atual": "24 °C", "prob_chuva": "70%", "volume_chuva": "12.5 mm", "vento": "25 km/h"}),
      ],
      "expected_tools": [], "max_words": 55,
-     "answer_contains_all_groups": [["70", "setenta"], ["12,5", "12.5", "doze virgula cinco"]]},
+     "answer_contains_all_groups": [["70", "setenta"], ["12,5", "12.5", "12 virgula 5", "doze virgula cinco", "doze e meio"]]},
     {"id": "tts_13", "category": "tool_grounding_tts", "system": REAL_HOME_SYSTEM,
      "messages": [
          {"role": "user", "content": "Qual a velocidade do vento na praia agora?"},
