@@ -279,11 +279,13 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
 
 @app.function(
     image=lfm3_image,
-    gpu=["L4", "A10G", "L40S"],
-    timeout=7200,
+    gpu=["L40S", "A10G", "L4"],
+    cpu=16.0,
+    memory=32768,
+    timeout=14400,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
-def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
+def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
     import gc
     import torch
     from datasets import load_dataset
@@ -318,8 +320,8 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
     model.gradient_checkpointing_enable()
 
     lora_cfg = LoraConfig(
-        r=16,
-        lora_alpha=16,
+        r=32,
+        lora_alpha=32,
         lora_dropout=0.0,
         bias="none",
         task_type="CAUSAL_LM",
@@ -385,7 +387,7 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
             gradient_accumulation_steps=8,
             warmup_steps=15,
             num_train_epochs=epochs,
-            learning_rate=8e-5,
+            learning_rate=1e-4,
             max_grad_norm=0.5,
             lr_scheduler_type="cosine",
             optim="adamw_8bit",
@@ -413,6 +415,8 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
     lora_dir = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-lora"
     model.save_pretrained(lora_dir)
     tokenizer.save_pretrained(lora_dir)
+    out_vol.commit()
+    hf_vol.commit()
 
     # Sanidade rápida
     model.config.use_cache = True
@@ -434,7 +438,7 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
     torch.cuda.empty_cache()
 
     f16_path = "/tmp/lfm3-1.7b-ha-ptbr-f16.gguf"
-    imatrix_path = "/tmp/imatrix_lfm3.dat"
+    imatrix_path = "/tmp/imatrix_lfm3.gguf"
     _run(["python3", "/opt/llama.cpp/convert_hf_to_gguf.py", merged_dir, "--outfile", f16_path, "--outtype", "f16"])
     shutil.rmtree(merged_dir, ignore_errors=True)
 
@@ -444,21 +448,22 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
             "-m", f16_path,
             "-f", f"{data_dir}/lfm3_imatrix_calib_ptbr.txt",
             "-o", imatrix_path,
-            "-t", str(os.cpu_count() or 4),
-            "--chunks", "60",
+            "-t", "16",
+            "--chunks", str(chunks),
         ]
     )
 
-    out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
     out_q4km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_K_M.gguf"
+    out_q5km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q5_K_M.gguf"
+    out_q6k = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q6_K.gguf"
 
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
     _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q4km, "Q4_K_M"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q5km, "Q5_K_M"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q6k, "Q6_K"])
     os.remove(f16_path)
 
     out_vol.commit()
-    hf_vol.commit()
-    return [Path(out_pure).name, Path(out_q4km).name]
+    return [Path(out_q4km).name, Path(out_q5km).name, Path(out_q6k).name]
 
 
 @app.function(

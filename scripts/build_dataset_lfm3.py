@@ -21,6 +21,168 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "templates" / "lfm3_ha.jinja"
 EVAL_V2_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v2_100.jsonl"
 
+PT_TO_EN_COLOR = {
+    "roxo": "purple", "roxa": "purple", "lilás": "purple", "lilas": "purple", "violeta": "purple",
+    "rosa": "pink", "cor-de-rosa": "pink",
+    "azul": "blue",
+    "verde": "green",
+    "vermelho": "red", "vermelha": "red",
+    "amarelo": "yellow", "amarela": "yellow",
+    "laranja": "orange", "alaranjado": "orange",
+    "branco": "white", "branca": "white",
+    "ciano": "cyan", "turquesa": "turquoise", "magenta": "magenta",
+}
+
+
+def sanitize_example_args(ex: dict) -> dict:
+    """Normaliza cores PT-BR -> EN e impede envio simultâneo de color + temperature."""
+    for m in ex.get("messages", []):
+        for tc in m.get("tool_calls") or []:
+            fn = tc.get("function") or {}
+            if fn.get("name") == "HassLightSet":
+                args = fn.get("arguments")
+                if isinstance(args, dict):
+                    if "color" in args and isinstance(args["color"], str):
+                        c_low = args["color"].strip().lower()
+                        if c_low in PT_TO_EN_COLOR:
+                            args["color"] = PT_TO_EN_COLOR[c_low]
+                    if "color" in args and "temperature" in args:
+                        del args["temperature"]
+    return ex
+
+
+def generate_v4_targeted_examples(rng: random.Random, banks: dict) -> list[dict]:
+    """Exemplos cirúrgicos para corrigir fraquezas do LFM3 v3 (cores EN, HassSetPosition, follow-up AC)."""
+    out = []
+    color_pairs = [
+        ("roxo", "purple"), ("roxa", "purple"), ("rosa", "pink"),
+        ("verde", "green"), ("amarelo", "yellow"), ("amarela", "yellow"),
+        ("laranja", "orange"), ("azul", "blue"), ("vermelho", "red"), ("vermelha", "red"),
+    ]
+    light_targets = [
+        ("Luz do quarto", "Quarto", ["a luz do quarto", "a lâmpada do quarto", "a lus do quarto", "a lampada do quarto"]),
+        ("Fita LED da cozinha", "Cozinha", ["a fita LED da cozinha", "a fita led da cosinha"]),
+        ("Abajur da sala", "Sala", ["o abajur da sala", "a luz da sala"]),
+        ("Luz do escritório", "Escritório", ["a luz do escritório", "a lampada do escritorio"]),
+    ]
+    # 1) ~80 exemplos de HassLightSet (cor PT->EN + brilho + STT, sem temperature)
+    for idx in range(80):
+        use_real = idx < 45
+        if use_real:
+            name, area, aliases = light_targets[0]
+            devices = b.build_virtual_home(rng, banks, include_real_home=True)
+            sys_prompt = b.make_system_prompt(rng, banks, devices)
+        else:
+            name, area, aliases = rng.choice(light_targets[1:])
+            devices = b.build_virtual_home(rng, banks, include_real_home=False)
+            sys_prompt = b.make_system_prompt(rng, banks, devices)
+            if name not in sys_prompt:
+                sys_prompt += f"\n- names: {name}\n  domain: light\n  areas: {area}\n  state: 'on'"
+        pt_col, en_col = rng.choice(color_pairs)
+        alias = rng.choice(aliases)
+        br = rng.choice([15, 20, 25, 30, 40, 45, 50, 60, 65, 70, 75, 80, 90])
+        templates = [
+            f"bota {alias} no {pt_col} com {br} por cento",
+            f"coloca {alias} {pt_col} brilho {br} por cento",
+            f"muda {alias} pra {pt_col} em {br}%",
+            f"deixa {alias} na cor {pt_col} com {br} por cento de brilho",
+            f"poe {alias} {pt_col} {br} por cento",
+            f"deixa {alias} {pt_col}",
+        ]
+        t = rng.choice(templates)
+        args = {"name": name, "area": area, "color": en_col}
+        if str(br) in t:
+            args["brightness"] = br
+        out.append({
+            "category": "v4_light_color_stt",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": t},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "HassLightSet", "arguments": args}}]},
+            ],
+        })
+
+    # 2) ~50 exemplos de HassSetPosition (persianas/cortinas/blackouts, simples e composto)
+    cover_targets = [
+        ("Persiana da sala", "Sala", "persiana da sala"),
+        ("Blackout do quarto", "Quarto", "blackout do quarto"),
+        ("Cortina da suíte", "Suíte", "cortina da suíte"),
+        ("Persiana do escritório", "Escritório", "persiana do escritório"),
+    ]
+    for idx in range(50):
+        name, area, phrase = rng.choice(cover_targets)
+        devices = b.build_virtual_home(rng, banks, include_real_home=False)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        sys_prompt += f"\n- names: {name}\n  domain: cover\n  areas: {area}\n  state: 'closed'"
+        pos, phrase_pos = rng.choice([
+            (100, f"abre a {phrase} toda"),
+            (100, f"abre o {phrase} totalmente"),
+            (50, f"abre a {phrase} pela metade"),
+            (50, f"deixa o {phrase} em 50 por cento"),
+            (75, f"abre o {phrase} em 75 por cento"),
+            (30, f"coloca a {phrase} em 30 por cento"),
+            (0, f"fecha a {phrase} toda"),
+        ])
+        if idx % 2 == 0:
+            # Composto: persiana + desligar ventilador ou abajur
+            sys_prompt += "\n- fan.escritorio: Ventilador do escritório (área: Escritório, estado: on)"
+            user_txt = f"{phrase_pos} e desliga o ventilador do escritório"
+            calls = [
+                {"id": "call_1", "type": "function", "function": {"name": "HassSetPosition", "arguments": {"name": name, "area": area, "position": pos}}},
+                {"id": "call_2", "type": "function", "function": {"name": "HassTurnOff", "arguments": {"name": "Ventilador do escritório", "area": "Escritório", "domain": ["fan"]}}},
+            ]
+        else:
+            user_txt = phrase_pos
+            calls = [{"id": "call_1", "type": "function", "function": {"name": "HassSetPosition", "arguments": {"name": name, "area": area, "position": pos}}}]
+        out.append({
+            "category": "v4_cover_position",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": user_txt},
+                {"role": "assistant", "content": "", "tool_calls": calls},
+            ],
+        })
+
+    # 3) ~50 exemplos de multi_turn_followup com HassClimateSetTemperature
+    ac_targets = [
+        ("Ar-condicionado do quarto", "Quarto", "ar-condicionado do quarto"),
+        ("Ar-condicionado da sala", "Sala", "ar da sala"),
+        ("Ar-condicionado da suíte", "Suíte", "ar da suíte"),
+        ("Ar-condicionado do escritório", "Escritório", "ar do escritório"),
+    ]
+    for _ in range(50):
+        name, area, phrase = rng.choice(ac_targets)
+        devices = b.build_virtual_home(rng, banks, include_real_home=False)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        sys_prompt += f"\n- names: {name}\n  domain: climate\n  areas: {area}\n  state: 'off'"
+        t1 = rng.choice([22, 23, 24])
+        t2 = rng.choice([19, 20, 21, 22, 25])
+        if t2 == t1:
+            t2 = 20
+        follow = rng.choice([
+            f"Bota ele em {t2} graus",
+            f"Coloca ele em {t2}",
+            f"Muda para {t2} graus",
+            f"Deixa em {t2} graus agora",
+            f"Abaixa pra {t2} graus",
+        ])
+        out.append({
+            "category": "v4_climate_followup",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": f"Coloca o {phrase} em {t1} graus"},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "HassClimateSetTemperature", "arguments": {"name": name, "area": area, "temperature": t1}}}]},
+                {"role": "tool", "tool_call_id": "call_1", "name": "HassClimateSetTemperature", "content": json.dumps({"success": True, "temperature": t1}, ensure_ascii=False)},
+                {"role": "assistant", "content": f"Pronto, coloquei o {phrase} em {t1} graus."},
+                {"role": "user", "content": follow},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "call_2", "type": "function", "function": {"name": "HassClimateSetTemperature", "arguments": {"name": name, "area": area, "temperature": t2}}}]},
+            ],
+        })
+    return out
+
 
 def load_eval_user_prompts() -> set[str]:
     prompts = set()
@@ -112,9 +274,13 @@ def main():
     for i in range(180):
         raw_examples.append(b.generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))
 
+    # Exemplos cirúrgicos v4 (cores PT->EN, HassSetPosition, multi-turn AC)
+    raw_examples.extend(generate_v4_targeted_examples(rng, banks))
+
     # Exemplos destilados via NanoGPT (formato neutro, quando disponíveis)
     distilled_loaded = [] if args.no_distilled else b.load_distilled_examples(args.distilled_path)
     raw_examples.extend(distilled_loaded)
+    raw_examples = [sanitize_example_args(ex) for ex in raw_examples]
 
     validated = []
     rejected = {}
