@@ -595,14 +595,24 @@ def export_lfm3(tag: str = "v3", chunks: int = 24) -> list[str]:
     )
 
     out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
-    out_q4km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_K_M.gguf"
+    out_hq = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-hqembd.gguf"
 
     _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q4km, "Q4_K_M"])
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-quantize",
+            "--pure",
+            "--token-embedding-type", "q6_k",
+            "--imatrix", imatrix_path,
+            f16_path,
+            out_hq,
+            "Q4_0",
+        ]
+    )
     os.remove(f16_path)
 
     out_vol.commit()
-    return [Path(out_pure).name, Path(out_q4km).name]
+    return [Path(out_pure).name, Path(out_hq).name]
 
 
 @app.function(
