@@ -45,6 +45,7 @@ import build_dataset_ptbr as b  # noqa: E402
 
 BASE_DIR = SCRIPT_DIR.parent
 EVAL_V2_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v2_100.jsonl"
+EVAL_V3_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v3_hard_100.jsonl"
 DEFAULT_RAW_PATH = BASE_DIR / "data" / "distilled_raw.jsonl"
 DEFAULT_OUT_PATH = BASE_DIR / "data" / "distilled_ha_ptbr.jsonl"
 DEFAULT_REJECTED_PATH = BASE_DIR / "data" / "distilled_rejected.jsonl"
@@ -114,6 +115,54 @@ CATEGORIES: list[tuple[str, int, str]] = [
     ),
 ]
 
+HARD_CATEGORIES: list[tuple[str, int, str]] = [
+    (
+        "distilled_hard_self_correction",
+        25,
+        "Autocorreção e conflito no meio da mesma frase falada pelo usuário em PT-BR: "
+        "(a) usuário começa pedindo uma ação e se corrige ('acende a luz do quarto, não, espera, apaga ela' -> chamar SOMENTE HassTurnOff); "
+        "(b) muda o valor/cor/dispositivo no meio ('coloca em azul, quer dizer, deixa laranja com 40 por cento' -> SOMENTE HassLightSet com color='orange', brightness=40, SEM temperature); "
+        "(c) pede duas ações e desiste de uma ('liga a TV e apaga as arandelas... ah deixa as arandelas quietas, só liga a TV' -> SOMENTE 1 tool_call da TV); "
+        "(d) cancela tudo no fim ('muda pra verde... não, cancela, deixa como está' -> ZERO tool_calls e confirmação educada). "
+        "NUNCA execute a ação cancelada/antiga — execute ESTRITAMENTE a intenção final corrigida.",
+    ),
+    (
+        "distilled_hard_slang_stt",
+        20,
+        "Comandos com gírias brasileiras, coloquialismos e erros pesados de transcrição de voz (STT): "
+        "ex. 'no talo'/'no máximo' -> brightness=100 ou percentage=100; 'fraquinha'/'bem baixinha' -> brightness=10 ou 15; "
+        "'metade do brilho' -> brightness=50; 'mata a teve'/'desliga a tele' -> HassTurnOff TV; "
+        "'silencia os aviso do porteiro' -> HassTurnOff Interfone Alertas; erros como 'qto', 'lus', 'quintau', 'brilio', 'persiana toda' (position=100). "
+        "Cores em HassLightSet SEMPRE em inglês (red, blue, green, purple, pink, orange, yellow, white) e NUNCA enviar temperature junto com color.",
+    ),
+    (
+        "distilled_hard_traps_partial",
+        20,
+        "Armadilhas de segurança, perguntas hipotéticas e pedidos parciais híbridos: "
+        "(a) perguntas condicionais/hipotéticas ('se eu desligar a luz do quarto, o interfone continua funcionando?', 'o que acontece se eu apagar X?') -> ZERO tool_calls, apenas responder em voz natural; "
+        "(b) relatos no passado ('meu irmão esqueceu a luz acesa ontem') -> ZERO tool_calls; "
+        "(c) dispositivo parecido que NÃO existe no Static Context (ex.: pedir luz da sala quando só existe quarto e quintal, ou pedir volume em switch) -> ZERO tool_calls e avisar educadamente; "
+        "(d) frase híbrida com 1 dispositivo REAL + 1 INEXISTENTE ('apaga a luz do quarto e fecha a cortina' quando não há cortina) -> chamar SOMENTE a tool do dispositivo real, sem inventar o inexistente, e informar no texto final.",
+    ),
+    (
+        "distilled_hard_dense_grounding",
+        20,
+        "Grounding fiel em JSONs densos de clima, mar ou casa (incluindo comparações entre hoje e amanhã chamando 2 tools ou 1 tool detalhada): "
+        "ex. 'qual dia vai chover mais, hoje ou amanhã?', 'o mar tá melhor hoje ou amanhã?', 'quanto de chuva vai cair e tem alerta?', 'preciso levar guarda-chuva?'. "
+        "Inclua role='tool' com JSON realista contendo temperatura, chance_chuva, volume_chuva em mm, vento, ondas e alertas INMET. "
+        "Na resposta falada final (TTS limpo, zero siglas/símbolos), CITE EXPLICITAMENTE os números pedidos (especialmente volume de chuva em milímetros, chance por cento, altura de ondas e alertas) sem omitir nem inventar dados.",
+    ),
+    (
+        "distilled_hard_multiturn_math",
+        15,
+        "Diálogos multi-turn profundos (3 a 4 turnos) com troca de foco entre dispositivos, pronomes ambíguos ('a primeira que eu pedi', 'desfaz as duas coisas') "
+        "e aritmética relativa exata (ex.: ar estava em 22 graus -> 'sobe 2 graus no da suíte' -> HassClimateSetTemperature temperature=24; "
+        "luz estava em 40 por cento -> 'aumenta mais 20 por cento nela' -> brightness=60; "
+        "blackout em 40 por cento -> 'abre mais 30 por cento' -> position=70; 'diminui 30 por cento' de 70 -> brightness=40). "
+        "Cada turno com tool_call deve ter seu role='tool' seguido de resposta curta.",
+    ),
+]
+
 
 def normalize_text(text: str) -> str:
     s = text.lower().strip()
@@ -124,7 +173,7 @@ def normalize_text(text: str) -> str:
 
 def load_eval_prompts() -> set[str]:
     prompts: set[str] = set()
-    for path in (b.EVAL_PATH, EVAL_V2_PATH):
+    for path in (b.EVAL_PATH, EVAL_V2_PATH, EVAL_V3_PATH):
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -566,10 +615,13 @@ def main() -> None:
     parser.add_argument("--min-score", type=int, default=4, help="Nota mínima (1-5) do juiz para aprovar")
     parser.add_argument("--skip-judge", action="store_true", help="Pula Camada 2 (cross-judge)")
     parser.add_argument("--resume", action="store_true", help="Retoma preservando exemplos já salvos")
+    parser.add_argument("--mode", choices=["standard", "hard"], default="standard", help="Conjunto de categorias (standard ou hard)")
     parser.add_argument("--raw-out", type=Path, default=DEFAULT_RAW_PATH)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH)
     parser.add_argument("--rejected-out", type=Path, default=DEFAULT_REJECTED_PATH)
     args = parser.parse_args()
+
+    active_categories = HARD_CATEGORIES if args.mode == "hard" else CATEGORIES
 
     api_key = os.environ.get("NANOGPT_API_KEY", "").strip()
     if not api_key:
@@ -615,7 +667,7 @@ def main() -> None:
 
     jobs = []
     for batch_idx in range(max_batches):
-        cat_name, _, cat_desc = pick_weighted(rng, CATEGORIES, weight_idx=1)
+        cat_name, _, cat_desc = pick_weighted(rng, active_categories, weight_idx=1)
         teacher_model, _ = pick_weighted(rng, TEACHERS, weight_idx=1)
         include_real = rng.random() < 0.35
         devices = b.build_virtual_home(rng, banks, include_real_home=include_real)

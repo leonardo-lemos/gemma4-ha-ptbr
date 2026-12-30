@@ -19,8 +19,38 @@ BANKS_PATH = BASE_DIR / "data" / "ptbr_banks.json"
 TOOLS_PATH = BASE_DIR / "data" / "assist_tools.json"
 EVAL_PATH = BASE_DIR / "data" / "eval_ha_ptbr_50.jsonl"
 EVAL_V2_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v2_100.jsonl"
+EVAL_V3_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v3_hard_100.jsonl"
 DISTILLED_PATH = BASE_DIR / "data" / "distilled_ha_ptbr.jsonl"
+DISTILLED_HARD_PATH = BASE_DIR / "data" / "distilled_hard_ha_ptbr.jsonl"
 TEMPLATE_PATH = BASE_DIR / "templates" / "gemma4_ha.jinja"
+
+PT_TO_EN_COLOR = {
+    "roxo": "purple", "roxa": "purple", "lilás": "purple", "lilas": "purple", "violeta": "purple",
+    "rosa": "pink", "cor-de-rosa": "pink",
+    "azul": "blue",
+    "verde": "green",
+    "vermelho": "red", "vermelha": "red",
+    "amarelo": "yellow", "amarela": "yellow",
+    "laranja": "orange", "alaranjado": "orange",
+    "branco": "white", "branca": "white",
+    "ciano": "cyan", "turquesa": "turquoise", "magenta": "magenta",
+}
+
+
+def sanitize_light_args(ex: dict) -> dict:
+    for m in ex.get("messages", []):
+        for tc in m.get("tool_calls") or []:
+            fn = tc.get("function") or {}
+            if fn.get("name") == "HassLightSet":
+                args = fn.get("arguments")
+                if isinstance(args, dict):
+                    if "color" in args and isinstance(args["color"], str):
+                        c_low = args["color"].strip().lower()
+                        if c_low in PT_TO_EN_COLOR:
+                            args["color"] = PT_TO_EN_COLOR[c_low]
+                    if "color" in args and "temperature" in args:
+                        del args["temperature"]
+    return ex
 
 TTS_BAD_PATTERNS = [
     r"[*_`#]",
@@ -672,7 +702,7 @@ def load_distilled_examples(path: Path = DISTILLED_PATH) -> list[dict]:
 
 def load_all_eval_users() -> set[str]:
     users = set()
-    for p in (EVAL_PATH, EVAL_V2_PATH):
+    for p in (EVAL_PATH, EVAL_V2_PATH, EVAL_V3_PATH):
         if not p.exists():
             continue
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -737,9 +767,14 @@ def main():
     for i in range(180):
         raw_examples.append(generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))
 
-    # 8) Exemplos destilados via NanoGPT (formato neutro, quando disponíveis)
-    distilled_loaded = [] if args.no_distilled else load_distilled_examples(args.distilled_path)
+    # 8) Exemplos destilados via NanoGPT (padrão + hard, formato neutro, quando disponíveis)
+    distilled_loaded = []
+    if not args.no_distilled:
+        distilled_loaded.extend(load_distilled_examples(args.distilled_path))
+        if DISTILLED_HARD_PATH.exists():
+            distilled_loaded.extend(load_distilled_examples(DISTILLED_HARD_PATH))
     raw_examples.extend(distilled_loaded)
+    raw_examples = [sanitize_light_args(ex) for ex in raw_examples]
 
     validated = []
     rejected = {}

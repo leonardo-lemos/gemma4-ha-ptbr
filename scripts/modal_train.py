@@ -453,17 +453,17 @@ def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
         ]
     )
 
-    out_q4km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_K_M.gguf"
-    out_q5km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q5_K_M.gguf"
-    out_q6k = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q6_K.gguf"
+    out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
+    out_hq = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-hqembd.gguf"
+    out_q8 = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-q8embd.gguf"
 
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q4km, "Q4_K_M"])
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q5km, "Q5_K_M"])
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q6k, "Q6_K"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--token-embedding-type", "q6_k", "--imatrix", imatrix_path, f16_path, out_hq, "Q4_0"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--token-embedding-type", "q8_0", "--imatrix", imatrix_path, f16_path, out_q8, "Q4_0"])
     os.remove(f16_path)
 
     out_vol.commit()
-    return [Path(out_q4km).name, Path(out_q5km).name, Path(out_q6k).name]
+    return [Path(out_pure).name, Path(out_hq).name, Path(out_q8).name]
 
 
 @app.function(
@@ -783,6 +783,13 @@ def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
     elif model == "nemotron":
         res = train_nemotron.remote(epochs=epochs, tag=tag)
         print("Concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
+    elif model == "nemotron-lfm3":
+        print("Disparando Nemotron-3.5-Bolt-E2B v4 (1 ep) e LFM3-1.7B-BR v5 (2 ep) em paralelo no Modal...", flush=True)
+        h_nem = train_nemotron.spawn(epochs=1, tag="v4")
+        h_lfm = train_lfm3.spawn(epochs=2, tag="v5")
+        res_nem = h_nem.get()
+        res_lfm = h_lfm.get()
+        print("Concluído! Arquivos no Volume ha-ptbr-models:", res_nem + res_lfm, flush=True)
     elif model == "export-gemma4":
         res = export_gemma4.remote(tag=tag)
         print("Export Gemma 4 concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)

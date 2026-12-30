@@ -5,3 +5,5 @@ __pycache__/
 models/
 data/distilled_raw.jsonl
 data/distilled_rejected.jsonl
+data/distilled_hard_raw.jsonl
+data/distilled_hard_rejected.jsonl

@@ -20,6 +20,7 @@ import build_dataset_ptbr as b
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "templates" / "lfm3_ha.jinja"
 EVAL_V2_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v2_100.jsonl"
+EVAL_V3_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v3_hard_100.jsonl"
 
 PT_TO_EN_COLOR = {
     "roxo": "purple", "roxa": "purple", "lilás": "purple", "lilas": "purple", "violeta": "purple",
@@ -186,7 +187,7 @@ def generate_v4_targeted_examples(rng: random.Random, banks: dict) -> list[dict]
 
 def load_eval_user_prompts() -> set[str]:
     prompts = set()
-    for path in (b.EVAL_PATH, EVAL_V2_PATH):
+    for path in (b.EVAL_PATH, EVAL_V2_PATH, EVAL_V3_PATH):
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -277,8 +278,12 @@ def main():
     # Exemplos cirúrgicos v4 (cores PT->EN, HassSetPosition, multi-turn AC)
     raw_examples.extend(generate_v4_targeted_examples(rng, banks))
 
-    # Exemplos destilados via NanoGPT (formato neutro, quando disponíveis)
-    distilled_loaded = [] if args.no_distilled else b.load_distilled_examples(args.distilled_path)
+    # Exemplos destilados via NanoGPT (padrão + hard, formato neutro, quando disponíveis)
+    distilled_loaded = []
+    if not args.no_distilled:
+        distilled_loaded.extend(b.load_distilled_examples(args.distilled_path))
+        if b.DISTILLED_HARD_PATH.exists():
+            distilled_loaded.extend(b.load_distilled_examples(b.DISTILLED_HARD_PATH))
     raw_examples.extend(distilled_loaded)
     raw_examples = [sanitize_example_args(ex) for ex in raw_examples]
 
