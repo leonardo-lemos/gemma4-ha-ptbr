@@ -466,10 +466,10 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
     gpu=["L4", "A10G", "L40S"],
     cpu=16.0,
     memory=32768,
-    timeout=3600,
+    timeout=7200,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
-def export_gemma4(tag: str = "v3", chunks: int = 40) -> list[str]:
+def export_gemma4(tag: str = "v3", chunks: int = 24) -> list[str]:
     import unsloth  # noqa: F401 - must be imported before trl/transformers/peft
     import gc
     import torch
@@ -539,10 +539,10 @@ def export_gemma4(tag: str = "v3", chunks: int = 40) -> list[str]:
     image=lfm3_image,
     cpu=16.0,
     memory=32768,
-    timeout=3600,
+    timeout=7200,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
-def export_lfm3(tag: str = "v3", chunks: int = 40) -> list[str]:
+def export_lfm3(tag: str = "v3", chunks: int = 24) -> list[str]:
     import gc
     import torch
     from peft import PeftModel
