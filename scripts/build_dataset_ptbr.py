@@ -7,6 +7,7 @@ Constrói o dataset de fine-tuning em pt-BR para Gemma 4 E2B + Home Assistant As
 - Gera train_ha_ptbr.jsonl, val_ha_ptbr.jsonl e imatrix_calib_ptbr.txt
 """
 
+import argparse
 import json
 import random
 import re
@@ -17,6 +18,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 BANKS_PATH = BASE_DIR / "data" / "ptbr_banks.json"
 TOOLS_PATH = BASE_DIR / "data" / "assist_tools.json"
 EVAL_PATH = BASE_DIR / "data" / "eval_ha_ptbr_50.jsonl"
+EVAL_V2_PATH = BASE_DIR / "data" / "eval_ha_ptbr_v2_100.jsonl"
+DISTILLED_PATH = BASE_DIR / "data" / "distilled_ha_ptbr.jsonl"
 TEMPLATE_PATH = BASE_DIR / "templates" / "gemma4_ha.jinja"
 
 TTS_BAD_PATTERNS = [
@@ -650,15 +653,50 @@ def validate_example(ex: dict, rendered: str, eval_users: set[str]) -> tuple[boo
     return True, "ok"
 
 
+def load_distilled_examples(path: Path = DISTILLED_PATH) -> list[dict]:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.get("messages"):
+            out.append({
+                "category": row.get("category", "distilled"),
+                "messages": row["messages"],
+                "source": "distilled",
+            })
+    return out
+
+
+def load_all_eval_users() -> set[str]:
+    users = set()
+    for p in (EVAL_PATH, EVAL_V2_PATH):
+        if not p.exists():
+            continue
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("user"):
+                users.add(row["user"].strip().lower())
+            for m in row.get("messages") or []:
+                if m.get("role") == "user" and m.get("content"):
+                    users.add(m["content"].strip().lower())
+    return users
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Build Gemma 4 E2B HA PT-BR dataset")
+    parser.add_argument("--distilled-path", type=Path, default=DISTILLED_PATH)
+    parser.add_argument("--no-distilled", action="store_true", help="Ignora data/distilled_ha_ptbr.jsonl")
+    args = parser.parse_args()
+
     rng = random.Random(42)
     banks = json.loads(BANKS_PATH.read_text(encoding="utf-8"))
     tools = json.loads(TOOLS_PATH.read_text(encoding="utf-8"))
-    eval_users = {
-        json.loads(line)["user"].strip().lower()
-        for line in EVAL_PATH.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    }
+    eval_users = load_all_eval_users()
 
     env = Environment(trim_blocks=False, lstrip_blocks=False)
     template = env.from_string(TEMPLATE_PATH.read_text(encoding="utf-8"))
@@ -699,9 +737,14 @@ def main():
     for i in range(180):
         raw_examples.append(generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))
 
+    # 8) Exemplos destilados via NanoGPT (formato neutro, quando disponíveis)
+    distilled_loaded = [] if args.no_distilled else load_distilled_examples(args.distilled_path)
+    raw_examples.extend(distilled_loaded)
+
     validated = []
     rejected = {}
     seen_hashes = set()
+    source_counts = {"programmatic": 0, "distilled": 0}
 
     for ex in raw_examples:
         rendered = template.render(
@@ -720,6 +763,8 @@ def main():
         if key in seen_hashes:
             continue
         seen_hashes.add(key)
+        src = ex.get("source", "programmatic")
+        source_counts[src] = source_counts.get(src, 0) + 1
         validated.append({"category": ex["category"], "text": rendered})
 
     rng.shuffle(validated)
@@ -748,7 +793,7 @@ def main():
     for row in validated:
         cat_counts[row["category"]] = cat_counts.get(row["category"], 0) + 1
 
-    print(f"Total validated unique examples: {len(validated)}")
+    print(f"Total validated unique examples: {len(validated)} (programmatic={source_counts['programmatic']}, distilled={source_counts['distilled']})")
     print(f"  Train: {len(train_set)} -> {train_path}")
     print(f"  Val:   {len(val_set)} -> {val_path}")
     print(f"  Imatrix calib: 150 -> {imatrix_path}")

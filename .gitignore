@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+models/
+data/distilled_raw.jsonl
+data/distilled_rejected.jsonl

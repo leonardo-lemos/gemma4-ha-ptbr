@@ -8,6 +8,7 @@ Constrói o dataset de fine-tuning em pt-BR para LiquidAI/LFM3-1.7B + Home Assis
 - Gera data/lfm3_train_ha_ptbr.jsonl, data/lfm3_val_ha_ptbr.jsonl e data/lfm3_imatrix_calib_ptbr.txt
 """
 
+import argparse
 import json
 import random
 import re
@@ -64,6 +65,11 @@ def validate_lfm3_example(ex: dict, rendered: str, eval_users: set[str]) -> tupl
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build LFM3-1.7B HA PT-BR dataset")
+    parser.add_argument("--distilled-path", type=Path, default=b.DISTILLED_PATH)
+    parser.add_argument("--no-distilled", action="store_true", help="Ignora data/distilled_ha_ptbr.jsonl")
+    args = parser.parse_args()
+
     rng = random.Random(42)
     banks = json.loads(b.BANKS_PATH.read_text(encoding="utf-8"))
     tools = json.loads(b.TOOLS_PATH.read_text(encoding="utf-8"))
@@ -106,9 +112,14 @@ def main():
     for i in range(180):
         raw_examples.append(b.generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))
 
+    # Exemplos destilados via NanoGPT (formato neutro, quando disponíveis)
+    distilled_loaded = [] if args.no_distilled else b.load_distilled_examples(args.distilled_path)
+    raw_examples.extend(distilled_loaded)
+
     validated = []
     rejected = {}
     seen_hashes = set()
+    source_counts = {"programmatic": 0, "distilled": 0}
 
     for ex in raw_examples:
         rendered = template.render(
@@ -127,6 +138,8 @@ def main():
         if key in seen_hashes:
             continue
         seen_hashes.add(key)
+        src = ex.get("source", "programmatic")
+        source_counts[src] = source_counts.get(src, 0) + 1
         validated.append({"category": ex["category"], "text": rendered})
 
     rng.shuffle(validated)
@@ -154,7 +167,7 @@ def main():
     for row in validated:
         cat_counts[row["category"]] = cat_counts.get(row["category"], 0) + 1
 
-    print(f"Total validated unique LFM3 examples: {len(validated)}")
+    print(f"Total validated unique LFM3 examples: {len(validated)} (programmatic={source_counts['programmatic']}, distilled={source_counts['distilled']})")
     print(f"  Train: {len(train_set)} -> {train_path}")
     print(f"  Val:   {len(val_set)} -> {val_path}")
     print(f"  Imatrix calib: 150 -> {imatrix_path}")
