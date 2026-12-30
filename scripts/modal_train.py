@@ -380,9 +380,9 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
         eval_dataset=val_ds,
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True, pad_to_multiple_of=8, label_pad_token_id=-100),
         args=TrainingArguments(
-            per_device_train_batch_size=4,
-            per_device_eval_batch_size=4,
-            gradient_accumulation_steps=4,
+            per_device_train_batch_size=2,
+            per_device_eval_batch_size=2,
+            gradient_accumulation_steps=8,
             warmup_steps=15,
             num_train_epochs=epochs,
             learning_rate=8e-5,
