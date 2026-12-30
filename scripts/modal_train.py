@@ -132,18 +132,18 @@ def _patch_eos_control_token(path: str) -> None:
 
 @app.function(
     image=gemma4_image,
-    gpu="L4",
-    cpu=8.0,
-    timeout=3600,
+    gpu=["L4", "A10G", "L40S"],
+    timeout=7200,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
 def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
     import gc
+    import unsloth  # noqa: F401 - importar antes de trl/transformers/peft
+    from unsloth import FastVisionModel
+    from unsloth.chat_templates import train_on_responses_only
     import torch
     from datasets import load_dataset
     from trl import SFTConfig, SFTTrainer
-    from unsloth import FastVisionModel
-    from unsloth.chat_templates import train_on_responses_only
 
     print(
         f"[Gemma4] GPU: {torch.cuda.get_device_name(0)} | "
@@ -183,7 +183,7 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
         eval_dataset=val_ds,
         args=SFTConfig(
             dataset_text_field="text",
-            max_seq_length=3072,
+            max_length=3072,
             per_device_train_batch_size=2,
             per_device_eval_batch_size=2,
             gradient_accumulation_steps=8,
@@ -247,7 +247,7 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
             "-m", f16_path,
             "-f", f"{data_dir}/imatrix_calib_ptbr.txt",
             "-o", imatrix_path,
-            "-t", "8",
+            "-t", str(os.cpu_count() or 4),
             "--chunks", "60",
         ]
     )
@@ -279,9 +279,8 @@ def train_gemma4(epochs: int = 1, tag: str = "v3") -> list[str]:
 
 @app.function(
     image=lfm3_image,
-    gpu="L4",
-    cpu=8.0,
-    timeout=3600,
+    gpu=["L4", "A10G", "L40S"],
+    timeout=7200,
     volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
 )
 def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
@@ -381,9 +380,9 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
         eval_dataset=val_ds,
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True, pad_to_multiple_of=8, label_pad_token_id=-100),
         args=TrainingArguments(
-            per_device_train_batch_size=2,
-            per_device_eval_batch_size=2,
-            gradient_accumulation_steps=8,
+            per_device_train_batch_size=4,
+            per_device_eval_batch_size=4,
+            gradient_accumulation_steps=4,
             warmup_steps=15,
             num_train_epochs=epochs,
             learning_rate=8e-5,
@@ -445,7 +444,7 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
             "-m", f16_path,
             "-f", f"{data_dir}/lfm3_imatrix_calib_ptbr.txt",
             "-o", imatrix_path,
-            "-t", "8",
+            "-t", str(os.cpu_count() or 4),
             "--chunks", "60",
         ]
     )
