@@ -461,6 +461,145 @@ def train_lfm3(epochs: int = 1, tag: str = "v3") -> list[str]:
     return [Path(out_pure).name, Path(out_q4km).name]
 
 
+@app.function(
+    image=gemma4_image,
+    gpu=["L4", "A10G", "L40S"],
+    cpu=16.0,
+    memory=32768,
+    timeout=3600,
+    volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
+)
+def export_gemma4(tag: str = "v3", chunks: int = 40) -> list[str]:
+    import unsloth  # noqa: F401 - must be imported before trl/transformers/peft
+    import gc
+    import torch
+    from unsloth import FastVisionModel
+
+    out_vol.reload()
+    data_dir = _clone_repo()
+    lora_dir = f"{OUT_MOUNT}/gemma4-e2b-ha-ptbr-{tag}-lora"
+    if not Path(lora_dir).exists():
+        raise FileNotFoundError(f"LoRA não encontrado em {lora_dir}")
+
+    print(f"[Export Gemma4] Carregando LoRA de {lora_dir}...", flush=True)
+    model, processor = FastVisionModel.from_pretrained(
+        model_name=lora_dir,
+        max_seq_length=3072,
+        load_in_4bit=True,
+    )
+    tokenizer = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+
+    merged_dir = "/tmp/gemma4-e2b-ha-ptbr-merged"
+    model.save_pretrained_merged(merged_dir, tokenizer, save_method="merged_16bit")
+    del model, processor
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    f16_path = "/tmp/gemma4-e2b-ha-ptbr-f16.gguf"
+    imatrix_path = "/tmp/imatrix_gemma4.gguf"
+    _run(["python3", "/opt/llama.cpp/convert_hf_to_gguf.py", merged_dir, "--outfile", f16_path, "--outtype", "f16"])
+    shutil.rmtree(merged_dir, ignore_errors=True)
+
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-imatrix",
+            "-m", f16_path,
+            "-f", f"{data_dir}/imatrix_calib_ptbr.txt",
+            "-o", imatrix_path,
+            "-t", "16",
+            "--chunks", str(chunks),
+        ]
+    )
+
+    out_pure = f"{OUT_MOUNT}/gemma4-e2b-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
+    out_hq = f"{OUT_MOUNT}/gemma4-e2b-ha-ptbr-{tag}-imatrix-Q4_0-hqembd.gguf"
+
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-quantize",
+            "--pure",
+            "--token-embedding-type", "q6_k",
+            "--imatrix", imatrix_path,
+            f16_path,
+            out_hq,
+            "Q4_0",
+        ]
+    )
+    os.remove(f16_path)
+
+    for gguf_path in (out_pure, out_hq):
+        _patch_eos_control_token(gguf_path)
+
+    out_vol.commit()
+    return [Path(out_pure).name, Path(out_hq).name]
+
+
+@app.function(
+    image=lfm3_image,
+    cpu=16.0,
+    memory=32768,
+    timeout=3600,
+    volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
+)
+def export_lfm3(tag: str = "v3", chunks: int = 40) -> list[str]:
+    import gc
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    out_vol.reload()
+    data_dir = _clone_repo()
+    lora_dir = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-lora"
+    if not Path(lora_dir).exists():
+        raise FileNotFoundError(f"LoRA não encontrado em {lora_dir}")
+
+    model_name = "fabriciocarraro/LFM3-1.7B-BR"
+    print(f"[Export LFM3] Carregando base {model_name} + LoRA {lora_dir}...", flush=True)
+    tokenizer = AutoTokenizer.from_pretrained(lora_dir, trust_remote_code=True)
+    base_model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        trust_remote_code=True,
+        torch_dtype=torch.bfloat16,
+        device_map="cpu",
+        use_kernels=False,
+    )
+    model = PeftModel.from_pretrained(base_model, lora_dir)
+    merged = model.merge_and_unload()
+
+    merged_dir = "/tmp/lfm3-1.7b-ha-ptbr-merged"
+    merged.save_pretrained(merged_dir, safe_serialization=True)
+    tokenizer.save_pretrained(merged_dir)
+    del model, base_model, merged
+    gc.collect()
+
+    f16_path = "/tmp/lfm3-1.7b-ha-ptbr-f16.gguf"
+    imatrix_path = "/tmp/imatrix_lfm3.gguf"
+    _run(["python3", "/opt/llama.cpp/convert_hf_to_gguf.py", merged_dir, "--outfile", f16_path, "--outtype", "f16"])
+    shutil.rmtree(merged_dir, ignore_errors=True)
+
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-imatrix",
+            "-m", f16_path,
+            "-f", f"{data_dir}/lfm3_imatrix_calib_ptbr.txt",
+            "-o", imatrix_path,
+            "-t", "16",
+            "--chunks", str(chunks),
+        ]
+    )
+
+    out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
+    out_q4km = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_K_M.gguf"
+
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--imatrix", imatrix_path, f16_path, out_q4km, "Q4_K_M"])
+    os.remove(f16_path)
+
+    out_vol.commit()
+    return [Path(out_pure).name, Path(out_q4km).name]
+
+
 @app.local_entrypoint()
 def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
     model = model.lower().strip()
@@ -477,5 +616,11 @@ def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
     elif model == "lfm3":
         res = train_lfm3.remote(epochs=epochs, tag=tag)
         print("Concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
+    elif model == "export-gemma4":
+        res = export_gemma4.remote(tag=tag)
+        print("Export Gemma 4 concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
+    elif model == "export-lfm3":
+        res = export_lfm3.remote(tag=tag)
+        print("Export LFM3 concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
     else:
-        raise ValueError("Use --model both | gemma4 | lfm3")
+        raise ValueError("Use --model both | gemma4 | lfm3 | export-gemma4 | export-lfm3")
