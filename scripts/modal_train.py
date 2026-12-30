@@ -600,6 +600,155 @@ def export_lfm3(tag: str = "v3", chunks: int = 24) -> list[str]:
     return [Path(out_pure).name, Path(out_q4km).name]
 
 
+@app.function(
+    image=gemma4_image,
+    gpu=["L4", "A10G", "L40S"],
+    cpu=16.0,
+    memory=32768,
+    timeout=7200,
+    volumes={OUT_MOUNT: out_vol, HF_CACHE_MOUNT: hf_vol},
+)
+def train_nemotron(epochs: int = 1, tag: str = "v3", chunks: int = 24) -> list[str]:
+    import unsloth  # noqa: F401 - must be imported before trl/transformers/peft
+    import gc
+    import torch
+    from datasets import load_dataset
+    from trl import SFTConfig, SFTTrainer
+    from unsloth import FastVisionModel
+    from unsloth.chat_templates import train_on_responses_only
+
+    print(
+        f"[Nemotron] GPU: {torch.cuda.get_device_name(0)} | "
+        f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB",
+        flush=True,
+    )
+    data_dir = _clone_repo()
+
+    model_name = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16"
+    model, processor = FastVisionModel.from_pretrained(
+        model_name,
+        max_seq_length=3072,
+        load_in_4bit=True,
+        use_gradient_checkpointing="unsloth",
+    )
+    model = FastVisionModel.get_peft_model(
+        model,
+        finetune_vision_layers=False,
+        finetune_language_layers=True,
+        finetune_attention_modules=True,
+        finetune_mlp_modules=True,
+        r=16,
+        lora_alpha=16,
+        lora_dropout=0,
+        bias="none",
+        random_state=42,
+    )
+    tokenizer = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+
+    train_ds = load_dataset("json", data_files=f"{data_dir}/train_ha_ptbr.jsonl", split="train")
+    val_ds = load_dataset("json", data_files=f"{data_dir}/val_ha_ptbr.jsonl", split="train")
+    print(f"[Nemotron] Train: {len(train_ds)} | Val: {len(val_ds)} | Epochs: {epochs}", flush=True)
+
+    trainer = SFTTrainer(
+        model=model,
+        tokenizer=tokenizer,
+        train_dataset=train_ds,
+        eval_dataset=val_ds,
+        args=SFTConfig(
+            dataset_text_field="text",
+            max_length=3072,
+            per_device_train_batch_size=2,
+            per_device_eval_batch_size=2,
+            gradient_accumulation_steps=8,
+            warmup_ratio=0.05,
+            num_train_epochs=epochs,
+            learning_rate=1.5e-4,
+            lr_scheduler_type="cosine",
+            optim="adamw_8bit",
+            weight_decay=0.01,
+            logging_steps=10,
+            eval_strategy="steps",
+            eval_steps=40,
+            save_strategy="steps",
+            save_steps=40,
+            save_total_limit=2,
+            load_best_model_at_end=True,
+            metric_for_best_model="eval_loss",
+            fp16=not torch.cuda.is_bf16_supported(),
+            bf16=torch.cuda.is_bf16_supported(),
+            seed=42,
+            output_dir="/tmp/checkpoints_nemotron",
+            report_to="none",
+        ),
+    )
+    trainer = train_on_responses_only(
+        trainer,
+        instruction_part="<|turn>user\n",
+        response_part="<|turn>model\n",
+    )
+
+    stats = trainer.train()
+    print("[Nemotron] Treino concluído:", stats, flush=True)
+
+    lora_dir = f"{OUT_MOUNT}/nemotron35-bolt-e2b-ha-ptbr-{tag}-lora"
+    model.save_pretrained(lora_dir)
+    tokenizer.save_pretrained(lora_dir)
+    out_vol.commit()
+    hf_vol.commit()
+
+    FastVisionModel.for_inference(model)
+    sample_prompt = val_ds[0]["text"].split("<|turn>model\n")[0] + "<|turn>model\n"
+    inputs = tokenizer(sample_prompt, return_tensors="pt").to("cuda")
+    out = model.generate(**inputs, max_new_tokens=120, temperature=0.2, top_p=0.9, do_sample=True)
+    print("[Nemotron] Amostra:", tokenizer.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=False), flush=True)
+
+    merged_dir = "/tmp/nemotron35-bolt-e2b-ha-ptbr-merged"
+    model.save_pretrained_merged(merged_dir, tokenizer, save_method="merged_16bit")
+    shutil.rmtree("/tmp/checkpoints_nemotron", ignore_errors=True)
+    del trainer, model, processor
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    f16_path = "/tmp/nemotron35-bolt-e2b-ha-ptbr-f16.gguf"
+    imatrix_path = "/tmp/imatrix_nemotron.gguf"
+    _run(["python3", "/opt/llama.cpp/convert_hf_to_gguf.py", merged_dir, "--outfile", f16_path, "--outtype", "f16"])
+    shutil.rmtree(merged_dir, ignore_errors=True)
+
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-imatrix",
+            "-m", f16_path,
+            "-f", f"{data_dir}/imatrix_calib_ptbr.txt",
+            "-o", imatrix_path,
+            "-t", "16",
+            "--chunks", str(chunks),
+        ]
+    )
+
+    out_pure = f"{OUT_MOUNT}/nemotron35-bolt-e2b-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
+    out_hq = f"{OUT_MOUNT}/nemotron35-bolt-e2b-ha-ptbr-{tag}-imatrix-Q4_0-hqembd.gguf"
+
+    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
+    _run(
+        [
+            "/opt/llama.cpp/build/bin/llama-quantize",
+            "--pure",
+            "--token-embedding-type", "q6_k",
+            "--imatrix", imatrix_path,
+            f16_path,
+            out_hq,
+            "Q4_0",
+        ]
+    )
+    os.remove(f16_path)
+
+    for gguf_path in (out_pure, out_hq):
+        _patch_eos_control_token(gguf_path)
+
+    out_vol.commit()
+    return [Path(out_pure).name, Path(out_hq).name]
+
+
 @app.local_entrypoint()
 def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
     model = model.lower().strip()
@@ -616,6 +765,9 @@ def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
     elif model == "lfm3":
         res = train_lfm3.remote(epochs=epochs, tag=tag)
         print("Concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
+    elif model == "nemotron":
+        res = train_nemotron.remote(epochs=epochs, tag=tag)
+        print("Concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
     elif model == "export-gemma4":
         res = export_gemma4.remote(tag=tag)
         print("Export Gemma 4 concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
@@ -623,4 +775,4 @@ def main(model: str = "both", epochs: int = 1, tag: str = "v3") -> None:
         res = export_lfm3.remote(tag=tag)
         print("Export LFM3 concluído! Arquivos no Volume ha-ptbr-models:", res, flush=True)
     else:
-        raise ValueError("Use --model both | gemma4 | lfm3 | export-gemma4 | export-lfm3")
+        raise ValueError("Use --model both | gemma4 | lfm3 | nemotron | export-gemma4 | export-lfm3")
