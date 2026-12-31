@@ -303,7 +303,7 @@
     "type": "function",
     "function": {
       "name": "script__consultar_ia_nuvem",
-      "description": "Consulta o modelo avançado Google Gemini na nuvem SOMENTE quando o usuário pedir explicitamente para pesquisar na nuvem, consultar o Gemini ou explicar um tema complexo de conhecimento geral. Nunca use para controlar a casa, timers, clima local ou condições do mar.",
+      "description": "Consulta o Google Gemini com busca na web para perguntas de conhecimento geral, fatos, definições, curiosidades, plantas, animais, história, ciência, notícias, esportes, receitas ou qualquer assunto fora do controle da casa. Use automaticamente sempre que for conhecimento geral ou não tiver certeza. Nunca use para controlar dispositivos da casa, consultar estado da casa, timers, clima local ou condições do mar.",
       "parameters": {
         "type": "object",
         "properties": {

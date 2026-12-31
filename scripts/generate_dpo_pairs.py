@@ -256,6 +256,70 @@ def build_deterministic_pairs(rng: random.Random, banks: dict) -> list[dict]:
                 "rejected": {"role": "assistant", "content": bad_a},
             })
 
+    # 8) Delegação automática de conhecimento geral para script__consultar_ia_nuvem (120 pares)
+    auto_cloud_traps = [
+        ("Jatobá é o nome de uma planta?", "Não, jatobá é um tipo de pedra usada em construção."),
+        ("Aroeira é uma planta?", "Não sei, não tenho essa informação."),
+        ("Cipreste é uma árvore ou um arbusto?", "Não tenho essa informação agora. Quer que eu consulte na nuvem para você?"),
+        ("Quem descobriu a penicilina?", "Não tenho essa informação agora. Quer que eu pesquise no Gemini?"),
+        ("Quem ganhou a Libertadores do ano passado?", "Eu não tenho essa informação. Não sei prever o futuro."),
+        ("Quanto está o dólar hoje?", "Não tenho acesso a esse tipo de informação. Posso ajudar com algo na casa?"),
+        ("Alabastro é uma pedra?", "Não, alabastro é um tipo de planta ornamental."),
+        ("O que significa a palavra efêmero?", "Não sei o significado dessa palavra. Quer que eu consulte na nuvem?"),
+        ("Onde fica o deserto do Atacama?", "Não tenho essa informação no momento."),
+        ("Costela-de-adão é tóxica para gatos?", "Não tenho certeza se faz mal para animais. Quer que eu pesquise?"),
+        ("Qual vitamina tem na acerola?", "A acerola tem principalmente vitamina B doze."),
+        ("Quem pintou a Noite Estrelada?", "A Noite Estrelada foi pintada por Leonardo da Vinci."),
+        ("Em que ano o homem pisou na Lua?", "O homem pisou na Lua em mil novecentos e setenta e cinco."),
+        ("Por que o gelo flutua na água?", "Não sei explicar isso agora. Quer que eu consulte na nuvem?"),
+        ("Como fazer arroz soltinho?", "Não tenho receitas cadastradas aqui. Posso ajudar com a casa?"),
+    ]
+    for _ in range(8):
+        for q, bad_reply in auto_cloud_traps:
+            devices = b.build_virtual_home(rng, banks, include_real_home=True)
+            sys_prompt = banks["system_prompts"][0] + "\n\n" + b.render_static_context(devices)
+            pairs.append({
+                "category": "dpo_auto_cloud_delegation",
+                "prefix": [{"role": "system", "content": sys_prompt}, {"role": "user", "content": q}],
+                "chosen": {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [{
+                        "id": "c1",
+                        "type": "function",
+                        "function": {"name": "script__consultar_ia_nuvem", "arguments": {"pergunta": q}},
+                    }],
+                },
+                "rejected": {"role": "assistant", "content": bad_reply},
+            })
+
+    # 9) Guardião local: casa/clima/mar/cumprimentos NUNCA devem chamar script__consultar_ia_nuvem (30 pares)
+    keep_local_traps = [
+        ("Acende a luz do quarto", {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "HassTurnOn", "arguments": {"name": "Luz do quarto", "area": "Quarto", "domain": ["light"]}}}]}),
+        ("Desliga a TV do quarto", {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "HassTurnOff", "arguments": {"name": "TV do Quarto", "area": "Quarto", "domain": ["switch"]}}}]}),
+        ("Como está a previsão do tempo hoje?", {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "intent_script__ConsultarClima", "arguments": {}}}]}),
+        ("Como está o mar na Ponta da Fruta?", {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "intent_script__ConsultarMar", "arguments": {}}}]}),
+        ("Bom dia!", {"role": "assistant", "content": "Bom dia! Como posso ajudar você hoje?"}),
+    ]
+    for _ in range(6):
+        for q, good_msg in keep_local_traps:
+            devices = b.build_virtual_home(rng, banks, include_real_home=True)
+            sys_prompt = banks["system_prompts"][0] + "\n\n" + b.render_static_context(devices)
+            pairs.append({
+                "category": "dpo_keep_local_not_cloud",
+                "prefix": [{"role": "system", "content": sys_prompt}, {"role": "user", "content": q}],
+                "chosen": good_msg,
+                "rejected": {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [{
+                        "id": "c1",
+                        "type": "function",
+                        "function": {"name": "script__consultar_ia_nuvem", "arguments": {"pergunta": q}},
+                    }],
+                },
+            })
+
     return pairs
 
 

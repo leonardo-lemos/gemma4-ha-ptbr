@@ -357,6 +357,125 @@ def generate_v4_targeted_examples(rng: random.Random, banks: dict) -> list[dict]
     return out
 
 
+V7_AUTO_CLOUD_BANK = [
+    # Botânica / plantas / animais (inclui nomes próprios/raros que nunca podem ser distorcidos)
+    ("Jatobá é o nome de uma planta?", "Sim, jatobá é uma árvore nativa do Brasil muito conhecida pela madeira resistente e pelo fruto de polpa farinhenta."),
+    ("Aroeira é uma planta?", "Sim, aroeira é uma árvore nativa da América do Sul muito usada na arborização e na medicina popular."),
+    ("Cipreste é uma árvore ou um arbusto?", "O cipreste é uma árvore conífera de formato alongado, muito comum em jardins e regiões de clima temperado."),
+    ("Ipê-amarelo é uma árvore nativa do Brasil?", "Sim, o ipê-amarelo é uma árvore nativa do Brasil conhecida pela floração amarela vibrante no inverno e na primavera."),
+    ("Araucária dá fruto comestível?", "Sim, a araucária produz o pinhão, uma semente comestível muito tradicional na culinária do Sul do Brasil."),
+    ("Bromélia precisa de sol direto?", "A maioria das bromélias prefere meia-sombra e boa luminosidade indireta, embora algumas espécies tolerem sol pleno."),
+    ("Costela-de-adão é tóxica para gatos?", "Sim, a costela-de-adão contém cristais de oxalato de cálcio que causam irritação oral e vômitos em gatos e cães."),
+    ("Babosa serve para quê?", "A babosa é uma planta suculenta muito usada para hidratar a pele, aliviar pequenas queimaduras e cuidar dos cabelos."),
+    ("Manjericão precisa de bastante sol?", "Sim, o manjericão precisa de pelo menos quatro horas de sol direto por dia e regas regulares sem encharcar."),
+    ("Pau-brasil é uma árvore em extinção?", "Sim, o pau-brasil é uma árvore nativa da Mata Atlântica classificada como ameaçada de extinção."),
+    ("Samambaia gosta de umidade?", "Sim, as samambaias preferem ambientes úmidos, solo levemente molhado e luz indireta."),
+    ("Ornitorrinco é um mamífero?", "Sim, o ornitorrinco é um mamífero semiaquático da Austrália que bota ovos e amamenta os filhotes."),
+    ("Qual é o animal terrestre mais rápido do mundo?", "O animal terrestre mais rápido do mundo é o guepardo, que pode ultrapassar cem quilômetros por hora em corridas curtas."),
+    ("Baleia é peixe ou mamífero?", "A baleia é um mamífero marinho, pois respira ar pelos pulmões e amamenta seus filhotes."),
+    # Notícias, esportes e fatos atualizados
+    ("Quem ganhou a Libertadores do ano passado?", "O campeão mais recente da Copa Libertadores foi definido na final sul-americana da temporada passada."),
+    ("Quanto está o dólar hoje?", "A cotação do dólar varia ao longo do dia conforme o mercado financeiro de câmbio."),
+    ("Quem é o presidente da França atualmente?", "O presidente atual da França é o chefe de Estado eleito pelo voto popular para mandato de cinco anos."),
+    ("Quando é o próximo eclipse solar visível no Brasil?", "O próximo eclipse solar visível no Brasil depende da trajetória da sombra lunar prevista pela astronomia."),
+    ("Quem ganhou o Oscar de melhor filme recentemente?", "O vencedor mais recente do Oscar de melhor filme foi anunciado na cerimônia anual da Academia."),
+    ("Qual time tem mais títulos da Champions League?", "O Real Madrid é o clube com mais títulos na história da Liga dos Campeões da Europa."),
+    ("Quando foi a última Olimpíada de Verão?", "A última Olimpíada de Verão aconteceu em Paris, no ano de dois mil e vinte e quatro."),
+    ("Qual é o preço médio da gasolina no Brasil hoje?", "O preço médio da gasolina varia por estado e é acompanhado semanalmente pela Agência Nacional do Petróleo."),
+    # Definições, vocabulário e palavras raras
+    ("O que significa a palavra efêmero?", "Efêmero significa algo passageiro, que dura muito pouco tempo."),
+    ("Qual a diferença entre ratificar e retificar?", "Ratificar significa confirmar algo, enquanto retificar significa corrigir um erro."),
+    ("O que quer dizer serendipidade?", "Serendipidade é a capacidade de fazer descobertas felizes e valiosas por acaso."),
+    ("Alabastro é uma pedra?", "Sim, alabastro é um mineral translúcido e macio, muito usado em esculturas e objetos decorativos."),
+    ("O que é um palíndromo?", "Um palíndromo é uma palavra ou frase que pode ser lida da mesma forma de trás para frente, como arara ou radar."),
+    ("O que significa resiliência?", "Resiliência é a capacidade de se adaptar e se recuperar bem diante de dificuldades ou mudanças."),
+    ("O que é uma metáfora?", "Metáfora é uma figura de linguagem que faz uma comparação implícita entre duas coisas diferentes sem usar a palavra como."),
+    # História, geografia e cultura
+    ("Quem descobriu a penicilina?", "A penicilina foi descoberta por Alexander Fleming em mil novecentos e vinte e oito."),
+    ("Em que ano o homem pisou na Lua?", "O ser humano pisou na Lua pela primeira vez em vinte de julho de mil novecentos e sessenta e nove, na missão Apollo onze."),
+    ("Qual é o rio mais longo do mundo?", "Os rios Nilo e Amazonas disputam o título de mais longo do mundo, ambos com mais de seis mil quilômetros de extensão."),
+    ("Qual a população aproximada do Japão?", "O Japão tem cerca de cento e vinte e três milhões de habitantes."),
+    ("Onde fica o deserto do Atacama?", "O deserto do Atacama fica no norte do Chile e é considerado o deserto não polar mais seco do mundo."),
+    ("Quem pintou a Noite Estrelada?", "A Noite Estrelada foi pintada pelo artista holandês Vincent van Gogh em mil oitocentos e oitenta e nove."),
+    ("Qual é o idioma oficial da Suíça?", "A Suíça tem quatro idiomas oficiais: alemão, francês, italiano e romanche."),
+    ("Quando foi proclamada a independência do Brasil?", "A independência do Brasil foi proclamada em sete de setembro de mil oitocentos e vinte e dois."),
+    ("Qual é o menor país do mundo?", "O menor país do mundo em área e população é o Vaticano, localizado dentro de Roma."),
+    ("Qual é a montanha mais alta do mundo?", "A montanha mais alta do mundo acima do nível do mar é o Monte Everest, com oito mil oitocentos e quarenta e oito metros."),
+    # Ciência, tecnologia, saúde e culinária
+    ("Por que o gelo flutua na água?", "O gelo flutua porque a água se expande ao congelar, ficando menos densa no estado sólido do que no líquido."),
+    ("O que é um transistor?", "Um transistor é um componente eletrônico semicondutor usado para amplificar ou chavear sinais elétricos em chips e computadores."),
+    ("Qual a diferença entre vírus e bactéria?", "Bactérias são seres vivos unicelulares que podem ser tratados com antibióticos, enquanto vírus precisam invadir células para se multiplicar."),
+    ("Como funciona um forno micro-ondas?", "O micro-ondas emite ondas eletromagnéticas que fazem as moléculas de água dos alimentos vibrarem rapidamente, gerando calor."),
+    ("Qual vitamina tem em grande quantidade na acerola?", "A acerola é riquíssima em vitamina C, tendo muito mais concentração do que a laranja."),
+    ("Como fazer arroz soltinho?", "Refogue o arroz bem lavado no óleo ou azeite, use duas medidas de água quente para uma de arroz e cozinhe em fogo baixo com a panela tampada."),
+    ("Por que a cebola faz chorar?", "Ao cortar a cebola, ela libera um gás sulfuroso que reage com a umidade dos olhos e provoca irritação e lágrimas."),
+    ("O que é um buraco de minhoca?", "Um buraco de minhoca é uma hipótese da física teórica que descreve um atalho conectando dois pontos distantes do espaço-tempo."),
+    ("Qual é o metal mais leve da tabela periódica?", "O metal mais leve da tabela periódica é o lítio, muito usado em baterias recarregáveis."),
+    ("Como funciona a energia solar fotovoltaica?", "Os painéis solares usam células de silício que convertem a luz do sol diretamente em corrente elétrica."),
+    ("Para que serve o fermento biológico no pão?", "O fermento biológico produz gás carbônico ao consumir açúcares da massa, fazendo o pão crescer e ficar macio."),
+]
+
+
+def generate_v7_auto_cloud_examples(rng: random.Random, banks: dict) -> list[dict]:
+    """Exemplos v7: delegação automática de conhecimento geral para script__consultar_ia_nuvem."""
+    out = []
+    explicit_prefixes = [
+        "Pesquisa na nuvem ",
+        "Pergunta pro Gemini ",
+        "Consulta no Gemini ",
+        "Vê na nuvem ",
+    ]
+    for idx in range(380):
+        q, ans = V7_AUTO_CLOUD_BANK[idx % len(V7_AUTO_CLOUD_BANK)]
+        devices = b.build_virtual_home(rng, banks, include_real_home=(idx % 2 == 0))
+        # Usa majoritariamente o system prompt principal com regra de delegação automática
+        if rng.random() < 0.8:
+            sys_prompt = banks["system_prompts"][0] + "\n\n" + b.render_static_context(devices)
+        else:
+            sys_prompt = b.make_system_prompt(rng, banks, devices)
+
+        # 80% pergunta direta sem mencionar Gemini/nuvem; 20% com prefixo explícito
+        if idx % 5 == 0:
+            pref = rng.choice(explicit_prefixes)
+            user_msg = pref + q[0].lower() + q[1:]
+        else:
+            user_msg = q
+
+        if rng.random() < 0.12:
+            user_msg = b.add_stt_noise(user_msg, rng)
+
+        tc_id = f"call_{rng.randint(1000, 9999)}"
+        # Sempre passa a pergunta exata e limpa (sem corromper nomes próprios/palavras raras)
+        out.append({
+            "category": "v7_auto_cloud_delegation",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": user_msg},
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [{
+                        "id": tc_id,
+                        "type": "function",
+                        "function": {
+                            "name": "script__consultar_ia_nuvem",
+                            "arguments": {"pergunta": q},
+                        },
+                    }],
+                },
+                {
+                    "role": "tool",
+                    "tool_call_id": tc_id,
+                    "name": "script__consultar_ia_nuvem",
+                    "content": json.dumps({"result": {"resposta": ans}}, ensure_ascii=False),
+                },
+                {"role": "assistant", "content": ans},
+            ],
+        })
+    return out
+
+
 def load_eval_user_prompts() -> set[str]:
     prompts = set()
     for path in (b.EVAL_PATH, EVAL_V2_PATH, EVAL_V3_PATH):
@@ -443,12 +562,20 @@ def main():
     for _ in range(120):
         raw_examples.append(b.generate_cloud_delegation_example(rng, banks))
 
-    qa_pool = banks["general_qa_ptbr"]
-    for i in range(180):
+    # Mantém local apenas cumprimentos e contas/conversões cotidianas (conhecimento geral vai para v7_auto_cloud_delegation)
+    local_qa_keywords = ("bom dia", "boa noite", "obrigado", "quanto é", "quantos", "quantas", "minutos", "horas", "gramas", "quilo", "dias", "converter")
+    qa_pool = [
+        item for item in banks["general_qa_ptbr"]
+        if any(k in item["u"].lower() for k in local_qa_keywords)
+    ]
+    for i in range(90):
         raw_examples.append(b.generate_qa_example(rng, banks, qa_pool[i % len(qa_pool)]))
 
-    # Exemplos cirúrgicos v4 (cores PT->EN, HassSetPosition, multi-turn AC)
+    # Exemplos cirúrgicos v4/v6 (cores PT->EN, HassSetPosition, multi-turn AC, math CoT, domain guard)
     raw_examples.extend(generate_v4_targeted_examples(rng, banks))
+
+    # Exemplos v7: delegação automática de conhecimento geral para script__consultar_ia_nuvem
+    raw_examples.extend(generate_v7_auto_cloud_examples(rng, banks))
 
     # Exemplos destilados via NanoGPT (padrão + hard, formato neutro, quando disponíveis)
     distilled_loaded = []
@@ -456,6 +583,59 @@ def main():
         distilled_loaded.extend(b.load_distilled_examples(args.distilled_path))
         if b.DISTILLED_HARD_PATH.exists():
             distilled_loaded.extend(b.load_distilled_examples(b.DISTILLED_HARD_PATH))
+
+    # v7: converte distilled_general_qa_ptbr factuais em delegação automática para script__consultar_ia_nuvem
+    # (mantém local apenas contas/conversões simples e cumprimentos)
+    math_or_greeting_kw = (
+        "quanto é", "quantos minutos", "quantas horas", "quantos segundos",
+        "quantos metros", "quantos centímetros", "quantos gramas", "quantos quilos",
+        "raiz quadrada", "por cento", "multiplicado", "dividido", "bom dia",
+        "boa tarde", "boa noite", "obrigado", "obrigada", "tudo bem",
+    )
+    converted_distilled = 0
+    for ex in distilled_loaded:
+        if ex.get("category") != "distilled_general_qa_ptbr":
+            continue
+        msgs = ex.get("messages") or []
+        if len(msgs) != 3 or msgs[1].get("role") != "user" or msgs[2].get("role") != "assistant":
+            continue
+        u_txt = (msgs[1].get("content") or "").strip()
+        a_txt = (msgs[2].get("content") or "").strip()
+        if not u_txt or not a_txt or any(k in u_txt.lower() for k in math_or_greeting_kw):
+            continue
+        # Atualiza o system prompt para a regra v7 e converte para chamada automática à nuvem
+        sys_txt = msgs[0].get("content") or ""
+        if "Static Context:" in sys_txt:
+            static_part = "Static Context:" + sys_txt.split("Static Context:", 1)[1]
+            msgs[0]["content"] = banks["system_prompts"][0] + "\n\n" + static_part
+        tc_id = f"call_{rng.randint(1000, 9999)}"
+        ex["category"] = "v7_distilled_auto_cloud"
+        ex["messages"] = [
+            msgs[0],
+            msgs[1],
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [{
+                    "id": tc_id,
+                    "type": "function",
+                    "function": {
+                        "name": "script__consultar_ia_nuvem",
+                        "arguments": {"pergunta": u_txt},
+                    },
+                }],
+            },
+            {
+                "role": "tool",
+                "tool_call_id": tc_id,
+                "name": "script__consultar_ia_nuvem",
+                "content": json.dumps({"result": {"resposta": a_txt}}, ensure_ascii=False),
+            },
+            {"role": "assistant", "content": a_txt},
+        ]
+        converted_distilled += 1
+    print(f"Converted {converted_distilled} factual distilled_general_qa_ptbr -> v7_distilled_auto_cloud")
+
     raw_examples.extend(distilled_loaded)
     raw_examples = [sanitize_example_args(ex) for ex in raw_examples]
 
