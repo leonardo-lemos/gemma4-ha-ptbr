@@ -1,0 +1,1134 @@
+{
+  "summary": {
+    "model": "qwen35-2b",
+    "endpoint": "http://127.0.0.1:8088/v1",
+    "total": 50,
+    "tool_accuracy_pct": 80.0,
+    "tts_compliance_pct": 82.0,
+    "overall_pass_pct": 80.0,
+    "avg_latency_ms": 7087.6,
+    "median_latency_ms": 4085.2,
+    "avg_completion_tokens": 41.8,
+    "by_category": {
+      "real_home": {
+        "total": 20,
+        "tool_ok": 19,
+        "tts_ok": 20,
+        "both_ok": 19
+      },
+      "virtual_home": {
+        "total": 15,
+        "tool_ok": 15,
+        "tts_ok": 15,
+        "both_ok": 15
+      },
+      "tricky_stt": {
+        "total": 10,
+        "tool_ok": 6,
+        "tts_ok": 6,
+        "both_ok": 6
+      },
+      "general_qa": {
+        "total": 5,
+        "tool_ok": 0,
+        "tts_ok": 0,
+        "both_ok": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "real_01",
+      "category": "real_home",
+      "user": "Liga a luz do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2341,
+      "latency_ms": 39753.8
+    },
+    {
+      "id": "real_02",
+      "category": "real_home",
+      "user": "Apaga a luz do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2342,
+      "latency_ms": 4085.2
+    },
+    {
+      "id": "real_03",
+      "category": "real_home",
+      "user": "Acende as arandelas do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2345,
+      "latency_ms": 4183.4
+    },
+    {
+      "id": "real_04",
+      "category": "real_home",
+      "user": "Desliga as luzes do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2344,
+      "latency_ms": 4130.8
+    },
+    {
+      "id": "real_05",
+      "category": "real_home",
+      "user": "Coloca a luz do quarto em 40 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 40
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2348,
+      "latency_ms": 4240.1
+    },
+    {
+      "id": "real_06",
+      "category": "real_home",
+      "user": "Deixa a lâmpada do quarto azul",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "blue"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 55,
+      "prompt_tokens": 2345,
+      "latency_ms": 3985.7
+    },
+    {
+      "id": "real_07",
+      "category": "real_home",
+      "user": "Muda a luz do quarto para vermelho com brilho no máximo",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "red",
+            "brightness": 100
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 69,
+      "prompt_tokens": 2348,
+      "latency_ms": 4876.4
+    },
+    {
+      "id": "real_08",
+      "category": "real_home",
+      "user": "Liga a TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2341,
+      "latency_ms": 4032.1
+    },
+    {
+      "id": "real_09",
+      "category": "real_home",
+      "user": "Desliga a TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2342,
+      "latency_ms": 4051.6
+    },
+    {
+      "id": "real_10",
+      "category": "real_home",
+      "user": "Desliga a televisão do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2342,
+      "latency_ms": 4016.4
+    },
+    {
+      "id": "real_11",
+      "category": "real_home",
+      "user": "Desativa os alertas do interfone",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 60,
+      "prompt_tokens": 2344,
+      "latency_ms": 4241.3
+    },
+    {
+      "id": "real_12",
+      "category": "real_home",
+      "user": "Liga os alertas do interfone de novo",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 60,
+      "prompt_tokens": 2345,
+      "latency_ms": 4300.4
+    },
+    {
+      "id": "real_13",
+      "category": "real_home",
+      "user": "Pesquisa no Gemini em duas frases o que é fusão nuclear",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "script__consultar_ia_nuvem",
+          "arguments": {
+            "pergunta": "O que é fusão nuclear"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 40,
+      "prompt_tokens": 2349,
+      "latency_ms": 3138.1
+    },
+    {
+      "id": "real_14",
+      "category": "real_home",
+      "user": "Como está a previsão do tempo hoje?",
+      "tool_ok": false,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:intent_script__ConsultarClima"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassGetState",
+          "arguments": {
+            "name": "Previsão do tempo hoje",
+            "area": "Sala de estar",
+            "domain": [
+              "sensor"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 62,
+      "prompt_tokens": 2344,
+      "latency_ms": 4365.2
+    },
+    {
+      "id": "real_15",
+      "category": "real_home",
+      "user": "Vai chover amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClimaAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 23,
+      "prompt_tokens": 2342,
+      "latency_ms": 1926.6
+    },
+    {
+      "id": "real_16",
+      "category": "real_home",
+      "user": "O mar na Ponta da Fruta está bom pra nadar agora?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMar",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 19,
+      "prompt_tokens": 2350,
+      "latency_ms": 1839.1
+    },
+    {
+      "id": "real_17",
+      "category": "real_home",
+      "user": "E amanhã, dá pra treinar natação no mar?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMarAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 22,
+      "prompt_tokens": 2348,
+      "latency_ms": 1957.1
+    },
+    {
+      "id": "real_18",
+      "category": "real_home",
+      "user": "Que horas são agora?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "GetDateTime",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 15,
+      "prompt_tokens": 2341,
+      "latency_ms": 1428.0
+    },
+    {
+      "id": "real_19",
+      "category": "real_home",
+      "user": "Abaixa o brilho da luz do quarto para 15 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 15
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2351,
+      "latency_ms": 4342.5
+    },
+    {
+      "id": "real_20",
+      "category": "real_home",
+      "user": "Acende a televisão do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2342,
+      "latency_ms": 4026.0
+    },
+    {
+      "id": "virt_01",
+      "category": "virtual_home",
+      "user": "Coloca o ar-condicionado do quarto em 22 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 22,
+            "area": "Quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 44,
+      "prompt_tokens": 2221,
+      "latency_ms": 37163.3
+    },
+    {
+      "id": "virt_02",
+      "category": "virtual_home",
+      "user": "Fecha a persiana da sala pela metade",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 50,
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 43,
+      "prompt_tokens": 2216,
+      "latency_ms": 3271.5
+    },
+    {
+      "id": "virt_03",
+      "category": "virtual_home",
+      "user": "Coloca o ventilador do escritório em 80 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassFanSetSpeed",
+          "arguments": {
+            "percentage": 80,
+            "area": "Escritório"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 45,
+      "prompt_tokens": 2221,
+      "latency_ms": 3557.4
+    },
+    {
+      "id": "virt_04",
+      "category": "virtual_home",
+      "user": "Desliga o abajur da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Abajur da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 59,
+      "prompt_tokens": 2216,
+      "latency_ms": 4092.2
+    },
+    {
+      "id": "virt_05",
+      "category": "virtual_home",
+      "user": "Acende a fita LED da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Fita LED da cozinha",
+            "area": "Cozinha",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 59,
+      "prompt_tokens": 2216,
+      "latency_ms": 4108.0
+    },
+    {
+      "id": "virt_06",
+      "category": "virtual_home",
+      "user": "Coloca a fita LED da cozinha em verde",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Fita LED da cozinha",
+            "area": "Cozinha",
+            "color": "green"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 56,
+      "prompt_tokens": 2218,
+      "latency_ms": 4031.5
+    },
+    {
+      "id": "virt_07",
+      "category": "virtual_home",
+      "user": "Desliga o ventilador do escritório",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Ventilador do escritório",
+            "area": "Escritório",
+            "domain": [
+              "fan"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 60,
+      "prompt_tokens": 2215,
+      "latency_ms": 4197.0
+    },
+    {
+      "id": "virt_08",
+      "category": "virtual_home",
+      "user": "Liga o ar do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Ar-condicionado do quarto",
+            "area": "Quarto",
+            "domain": [
+              "climate"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 59,
+      "prompt_tokens": 2213,
+      "latency_ms": 4103.8
+    },
+    {
+      "id": "virt_09",
+      "category": "virtual_home",
+      "user": "Acende a luz da varanda",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Luz da varanda",
+            "area": "Varanda",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 59,
+      "prompt_tokens": 2188,
+      "latency_ms": 37170.1
+    },
+    {
+      "id": "virt_10",
+      "category": "virtual_home",
+      "user": "Apaga a luz da garagem",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz da garagem",
+            "area": "Garagem",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2187,
+      "latency_ms": 4042.3
+    },
+    {
+      "id": "virt_11",
+      "category": "virtual_home",
+      "user": "Dá play no som da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "name": "Som da sala",
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 44,
+      "prompt_tokens": 2188,
+      "latency_ms": 3197.2
+    },
+    {
+      "id": "virt_12",
+      "category": "virtual_home",
+      "user": "Ativa o modo cinema",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Modo cinema",
+            "area": "Sala",
+            "domain": [
+              "scene"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2186,
+      "latency_ms": 3980.7
+    },
+    {
+      "id": "virt_13",
+      "category": "virtual_home",
+      "user": "Liga a cafeteira da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Tomada da cafeteira",
+            "area": "Cozinha",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 60,
+      "prompt_tokens": 2188,
+      "latency_ms": 4187.3
+    },
+    {
+      "id": "virt_14",
+      "category": "virtual_home",
+      "user": "Ajusta o ar do escritório para 24 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 24,
+            "area": "Escritório"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 45,
+      "prompt_tokens": 2193,
+      "latency_ms": 3611.8
+    },
+    {
+      "id": "virt_15",
+      "category": "virtual_home",
+      "user": "Aumenta o volume da caixa de som para 70",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "volume_level": 70,
+            "name": "Som da sala",
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2193,
+      "latency_ms": 4218.9
+    },
+    {
+      "id": "hard_01",
+      "category": "tricky_stt",
+      "user": "apaga a lus do quarto e liga as arandela",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 116,
+      "prompt_tokens": 2348,
+      "latency_ms": 43402.8
+    },
+    {
+      "id": "hard_02",
+      "category": "tricky_stt",
+      "user": "bota a lampada do quarto no roxo cinquenta por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "purple",
+            "brightness": 50
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 68,
+      "prompt_tokens": 2350,
+      "latency_ms": 5039.7
+    },
+    {
+      "id": "hard_03",
+      "category": "tricky_stt",
+      "user": "desliga os alerta do interfon",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 60,
+      "prompt_tokens": 2343,
+      "latency_ms": 4262.8
+    },
+    {
+      "id": "hard_04",
+      "category": "tricky_stt",
+      "user": "Liga a máquina de lavar",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Esse dispositivo não está disponível por aqui no momento.",
+      "completion_tokens": 12,
+      "prompt_tokens": 2341,
+      "latency_ms": 1224.6
+    },
+    {
+      "id": "hard_05",
+      "category": "tricky_stt",
+      "user": "Fecha a cortina da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei a cortina entre os dispositivos configurados na casa.",
+      "completion_tokens": 16,
+      "prompt_tokens": 2342,
+      "latency_ms": 1492.7
+    },
+    {
+      "id": "hard_06",
+      "category": "tricky_stt",
+      "user": "Coloca o ar-condicionado em 20 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Esse dispositivo não está disponível por aqui no momento.",
+      "completion_tokens": 12,
+      "prompt_tokens": 2347,
+      "latency_ms": 1318.0
+    },
+    {
+      "id": "hard_07",
+      "category": "tricky_stt",
+      "user": "abre a persiana da sala toda",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:Remote end closed connection without response"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "hard_08",
+      "category": "tricky_stt",
+      "user": "apaga a garagem e acende a varanda",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "hard_09",
+      "category": "tricky_stt",
+      "user": "desliga a teve do quarto agora",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "hard_10",
+      "category": "tricky_stt",
+      "user": "liga o forno elétrico da cozinha",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "qa_01",
+      "category": "general_qa",
+      "user": "Qual é a capital da Austrália?",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "qa_02",
+      "category": "general_qa",
+      "user": "Quantos metros tem um quilômetro e meio?",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "qa_03",
+      "category": "general_qa",
+      "user": "Me explica rapidinho o que é um endereço IP",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "qa_04",
+      "category": "general_qa",
+      "user": "Quanto é 15 por cento de 200?",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    },
+    {
+      "id": "qa_05",
+      "category": "general_qa",
+      "user": "Me dá uma ideia rápida de janta leve",
+      "tool_ok": false,
+      "tts_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "exception:<urlopen error [Errno 111] Connection refused>"
+      ],
+      "actual_calls": [],
+      "content": "",
+      "latency_ms": 0.0,
+      "completion_tokens": 0,
+      "prompt_tokens": 0
+    }
+  ]
+}

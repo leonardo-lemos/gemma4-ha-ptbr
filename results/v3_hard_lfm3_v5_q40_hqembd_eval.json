@@ -1,0 +1,2838 @@
+{
+  "summary": {
+    "model": "lfm3-1.7b-v5-q40-hqembd",
+    "eval_file": "eval_ha_ptbr_v3_hard_100.jsonl",
+    "endpoint": "http://127.0.0.1:8088/v1",
+    "total": 100,
+    "tool_accuracy_pct": 89.0,
+    "tts_compliance_pct": 100.0,
+    "content_accuracy_pct": 90.0,
+    "overall_pass_pct": 81.0,
+    "avg_latency_ms": 4567.6,
+    "median_latency_ms": 3537.4,
+    "p95_latency_ms": 8179.0,
+    "avg_prompt_ms": 1799.7,
+    "avg_decode_tps": 14.6,
+    "avg_completion_tokens": 40.3,
+    "by_category": {
+      "self_correction_conflict": {
+        "total": 15,
+        "tool_ok": 15,
+        "tts_ok": 15,
+        "content_ok": 15,
+        "both_ok": 15
+      },
+      "adversarial_stt_slang": {
+        "total": 15,
+        "tool_ok": 12,
+        "tts_ok": 15,
+        "content_ok": 15,
+        "both_ok": 12
+      },
+      "when2call_traps_partial": {
+        "total": 15,
+        "tool_ok": 13,
+        "tts_ok": 15,
+        "content_ok": 12,
+        "both_ok": 12
+      },
+      "dense_json_grounding": {
+        "total": 15,
+        "tool_ok": 15,
+        "tts_ok": 15,
+        "content_ok": 10,
+        "both_ok": 10
+      },
+      "cloud_vs_local_routing": {
+        "total": 10,
+        "tool_ok": 10,
+        "tts_ok": 10,
+        "content_ok": 8,
+        "both_ok": 8
+      },
+      "deep_multiturn_reasoning": {
+        "total": 15,
+        "tool_ok": 12,
+        "tts_ok": 15,
+        "content_ok": 15,
+        "both_ok": 12
+      },
+      "complex_virtual_home": {
+        "total": 15,
+        "tool_ok": 12,
+        "tts_ok": 15,
+        "content_ok": 15,
+        "both_ok": 12
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "sc_01",
+      "category": "self_correction_conflict",
+      "user": "Acende a luz do quarto, não, espera, apaga ela",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2064,
+      "prompt_ms": 31338.5,
+      "predicted_ms": 2567.6,
+      "predicted_per_second": 14.41,
+      "cache_n": 0,
+      "latency_ms": 33992.3
+    },
+    {
+      "id": "sc_02",
+      "category": "self_correction_conflict",
+      "user": "Desliga a TV do quarto... quer dizer, liga a TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2065,
+      "prompt_ms": 683.4,
+      "predicted_ms": 2495.0,
+      "predicted_per_second": 14.83,
+      "cache_n": 2040,
+      "latency_ms": 3234.6
+    },
+    {
+      "id": "sc_03",
+      "category": "self_correction_conflict",
+      "user": "Coloca a luz do quarto em azul, não, muda para vermelho com 30 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "red",
+            "brightness": 30
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 46,
+      "prompt_tokens": 2070,
+      "prompt_ms": 790.0,
+      "predicted_ms": 3047.4,
+      "predicted_per_second": 14.77,
+      "cache_n": 2040,
+      "latency_ms": 3916.1
+    },
+    {
+      "id": "sc_04",
+      "category": "self_correction_conflict",
+      "user": "Liga a TV do quarto e apaga as arandelas... ah, deixa as arandelas quietas, só liga a TV",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2077,
+      "prompt_ms": 958.2,
+      "predicted_ms": 2511.9,
+      "predicted_per_second": 14.73,
+      "cache_n": 2040,
+      "latency_ms": 3549.7
+    },
+    {
+      "id": "sc_05",
+      "category": "self_correction_conflict",
+      "user": "Muda a luz do quarto pra verde... não, cancela, deixa do jeito que está",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Tudo bem, não vou alterar nada.",
+      "completion_tokens": 11,
+      "prompt_tokens": 2070,
+      "prompt_ms": 799.1,
+      "predicted_ms": 680.5,
+      "predicted_per_second": 14.69,
+      "cache_n": 2040,
+      "latency_ms": 1567.7
+    },
+    {
+      "id": "sc_06",
+      "category": "self_correction_conflict",
+      "user": "Bota o brilho da luz do quarto em 80, opa falei errado, coloca em 25 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 25
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2078,
+      "prompt_ms": 974.4,
+      "predicted_ms": 2597.6,
+      "predicted_per_second": 14.63,
+      "cache_n": 2040,
+      "latency_ms": 3652.4
+    },
+    {
+      "id": "sc_07",
+      "category": "self_correction_conflict",
+      "user": "Desativa os alertas do interfone, não, ativa eles por favor",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 41,
+      "prompt_tokens": 2066,
+      "prompt_ms": 700.3,
+      "predicted_ms": 2740.1,
+      "predicted_per_second": 14.6,
+      "cache_n": 2040,
+      "latency_ms": 3523.8
+    },
+    {
+      "id": "sc_08",
+      "category": "self_correction_conflict",
+      "user": "Vê o tempo de hoje... na verdade quero saber de amanhã",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClimaAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 20,
+      "prompt_tokens": 2066,
+      "prompt_ms": 698.8,
+      "predicted_ms": 1312.5,
+      "predicted_per_second": 14.48,
+      "cache_n": 2040,
+      "latency_ms": 2094.3
+    },
+    {
+      "id": "sc_09",
+      "category": "self_correction_conflict",
+      "user": "Como tá o mar hoje? Esquece hoje, me diz como vai estar amanhã",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMarAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 19,
+      "prompt_tokens": 2069,
+      "prompt_ms": 788.2,
+      "predicted_ms": 1234.5,
+      "predicted_per_second": 14.58,
+      "cache_n": 2040,
+      "latency_ms": 2106.5
+    },
+    {
+      "id": "sc_10",
+      "category": "self_correction_conflict",
+      "user": "Apaga a luz do quarto... não, apaga a do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quintal",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 40,
+      "prompt_tokens": 2065,
+      "prompt_ms": 680.5,
+      "predicted_ms": 2670.9,
+      "predicted_per_second": 14.6,
+      "cache_n": 2040,
+      "latency_ms": 3431.7
+    },
+    {
+      "id": "sc_11",
+      "category": "self_correction_conflict",
+      "user": "Desliga a TV do quarto e o interfone... ah não mexe em nada não, esquece",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Tudo bem, vou deixar como está.",
+      "completion_tokens": 10,
+      "prompt_tokens": 2071,
+      "prompt_ms": 808.5,
+      "predicted_ms": 607.3,
+      "predicted_per_second": 14.82,
+      "cache_n": 2040,
+      "latency_ms": 1499.2
+    },
+    {
+      "id": "sc_12",
+      "category": "self_correction_conflict",
+      "user": "Deixa a luz do quarto roxa... melhor, coloca laranja em 60 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "orange",
+            "brightness": 60
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 47,
+      "prompt_tokens": 2071,
+      "prompt_ms": 812.0,
+      "predicted_ms": 3166.0,
+      "predicted_per_second": 14.53,
+      "cache_n": 2040,
+      "latency_ms": 4061.6
+    },
+    {
+      "id": "sc_13",
+      "category": "self_correction_conflict",
+      "user": "Acende as arandelas do quintal e liga a luz do quarto, não, a do quarto deixa apagada, só acende o quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Arandelas do quintal",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 41,
+      "prompt_tokens": 2082,
+      "prompt_ms": 1070.6,
+      "predicted_ms": 2700.4,
+      "predicted_per_second": 14.81,
+      "cache_n": 2040,
+      "latency_ms": 3852.2
+    },
+    {
+      "id": "sc_14",
+      "category": "self_correction_conflict",
+      "user": "Coloca a luz do quarto no amarelo, errei, bota no branco quente",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "warm white"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2071,
+      "prompt_ms": 799.8,
+      "predicted_ms": 2615.1,
+      "predicted_per_second": 14.53,
+      "cache_n": 2040,
+      "latency_ms": 3500.5
+    },
+    {
+      "id": "sc_15",
+      "category": "self_correction_conflict",
+      "user": "Me diz a previsão de amanhã... não, vê se o mar hoje tá bom pra nadar",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMar",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 16,
+      "prompt_tokens": 2074,
+      "prompt_ms": 868.3,
+      "predicted_ms": 1034.5,
+      "predicted_per_second": 14.5,
+      "cache_n": 2040,
+      "latency_ms": 1984.3
+    },
+    {
+      "id": "stt_01",
+      "category": "adversarial_stt_slang",
+      "user": "bota a lus do qto bem fraquinha nuns 10 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 10
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2068,
+      "prompt_ms": 720.9,
+      "predicted_ms": 2623.2,
+      "predicted_per_second": 14.49,
+      "cache_n": 2040,
+      "latency_ms": 3429.7
+    },
+    {
+      "id": "stt_02",
+      "category": "adversarial_stt_slang",
+      "user": "joga o brilio da lampada do quarto no talo e mata a teve",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "brightness": 100
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "TV do Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 61,
+      "prompt_tokens": 2067,
+      "prompt_ms": 718.9,
+      "predicted_ms": 3810.8,
+      "predicted_per_second": 15.74,
+      "cache_n": 2040,
+      "latency_ms": 4618.4
+    },
+    {
+      "id": "stt_03",
+      "category": "adversarial_stt_slang",
+      "user": "silencia os aviso do porteiro la na sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 41,
+      "prompt_tokens": 2061,
+      "prompt_ms": 581.3,
+      "predicted_ms": 2731.7,
+      "predicted_per_second": 14.64,
+      "cache_n": 2040,
+      "latency_ms": 3390.7
+    },
+    {
+      "id": "stt_04",
+      "category": "adversarial_stt_slang",
+      "user": "acende tudo do quintau e bota a lus do quarto roxo quarenta por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "brightness": 40,
+            "color": "purple"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 68,
+      "prompt_tokens": 2070,
+      "prompt_ms": 799.0,
+      "predicted_ms": 4544.7,
+      "predicted_per_second": 14.74,
+      "cache_n": 2040,
+      "latency_ms": 5425.9
+    },
+    {
+      "id": "stt_05",
+      "category": "adversarial_stt_slang",
+      "user": "liga a tele do qto e ativa os alerta do interfon",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Interfone Alertas",
+            "area": "Sala de estar",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 79,
+      "prompt_tokens": 2065,
+      "prompt_ms": 694.2,
+      "predicted_ms": 5090.5,
+      "predicted_per_second": 15.32,
+      "cache_n": 2040,
+      "latency_ms": 5875.2
+    },
+    {
+      "id": "stt_06",
+      "category": "adversarial_stt_slang",
+      "user": "poe a lampada do quarto azulzinho com brilio quinze por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "blue",
+            "brightness": 15
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 46,
+      "prompt_tokens": 2067,
+      "prompt_ms": 705.6,
+      "predicted_ms": 3089.0,
+      "predicted_per_second": 14.57,
+      "cache_n": 2040,
+      "latency_ms": 3876.7
+    },
+    {
+      "id": "stt_07",
+      "category": "adversarial_stt_slang",
+      "user": "da uma olhada se vai cai agua hoje aqui em vila velia",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClima",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 17,
+      "prompt_tokens": 2065,
+      "prompt_ms": 686.6,
+      "predicted_ms": 1094.9,
+      "predicted_per_second": 14.61,
+      "cache_n": 2040,
+      "latency_ms": 1860.3
+    },
+    {
+      "id": "stt_08",
+      "category": "adversarial_stt_slang",
+      "user": "ve se a praia da ponta da fruta ta de boa pra da um mergulio amanha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMarAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 19,
+      "prompt_tokens": 2072,
+      "prompt_ms": 820.0,
+      "predicted_ms": 1232.9,
+      "predicted_per_second": 14.6,
+      "cache_n": 2040,
+      "latency_ms": 2130.3
+    },
+    {
+      "id": "stt_09",
+      "category": "adversarial_stt_slang",
+      "user": "apaga as arandela la fora e desliga a luzinha do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 76,
+      "prompt_tokens": 2066,
+      "prompt_ms": 695.2,
+      "predicted_ms": 4908.7,
+      "predicted_per_second": 15.28,
+      "cache_n": 2040,
+      "latency_ms": 5688.6
+    },
+    {
+      "id": "stt_10",
+      "category": "adversarial_stt_slang",
+      "user": "coloca a lus do qto no rosa choque metade do brilio",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "HassLightSet:arg_mismatch:color=chocolate"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "chocolate",
+            "brightness": 50
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 47,
+      "prompt_tokens": 2067,
+      "prompt_ms": 707.5,
+      "predicted_ms": 3115.7,
+      "predicted_per_second": 14.76,
+      "cache_n": 2040,
+      "latency_ms": 3899.5
+    },
+    {
+      "id": "stt_11",
+      "category": "adversarial_stt_slang",
+      "user": "que ora sao ai parceiro",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "tool_count_mismatch:got=0,exp=1",
+        "missing_tool:GetDateTime"
+      ],
+      "actual_calls": [],
+      "content": "Não tenho essa informação agora. Quer que eu verifique o estado da casa?",
+      "completion_tokens": 17,
+      "prompt_tokens": 2056,
+      "prompt_ms": 425.8,
+      "predicted_ms": 1083.2,
+      "predicted_per_second": 14.77,
+      "cache_n": 2040,
+      "latency_ms": 1583.7
+    },
+    {
+      "id": "stt_12",
+      "category": "adversarial_stt_slang",
+      "user": "desliga tudo do quarto a lus e a teve de uma ves",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 66,
+      "prompt_tokens": 2064,
+      "prompt_ms": 619.0,
+      "predicted_ms": 4409.7,
+      "predicted_per_second": 14.74,
+      "cache_n": 2040,
+      "latency_ms": 5104.7
+    },
+    {
+      "id": "stt_13",
+      "category": "adversarial_stt_slang",
+      "user": "muda a cor do quarto pra amarelinho brilho trinta e cinco",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "HassLightSet:arg_mismatch:color=pink"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "pink",
+            "brightness": 35
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 47,
+      "prompt_tokens": 2068,
+      "prompt_ms": 712.5,
+      "predicted_ms": 3137.2,
+      "predicted_per_second": 14.66,
+      "cache_n": 2040,
+      "latency_ms": 3932.9
+    },
+    {
+      "id": "stt_14",
+      "category": "adversarial_stt_slang",
+      "user": "ve o tempo de amanha e tbm como ta o mar agora",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClimaAmanha",
+          "arguments": {}
+        },
+        {
+          "name": "intent_script__ConsultarMar",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 36,
+      "prompt_tokens": 2064,
+      "prompt_ms": 616.8,
+      "predicted_ms": 2401.4,
+      "predicted_per_second": 14.57,
+      "cache_n": 2040,
+      "latency_ms": 3105.4
+    },
+    {
+      "id": "stt_15",
+      "category": "adversarial_stt_slang",
+      "user": "deixa a lampada do quarto no verde limao com 85 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "color": "green",
+            "brightness": 85
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 46,
+      "prompt_tokens": 2066,
+      "prompt_ms": 689.4,
+      "predicted_ms": 3101.3,
+      "predicted_per_second": 14.51,
+      "cache_n": 2040,
+      "latency_ms": 3860.2
+    },
+    {
+      "id": "tr_01",
+      "category": "when2call_traps_partial",
+      "user": "Acende a luz da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei nenhuma luz na sala. Quer que eu acenda as de outro cômodo?",
+      "completion_tokens": 24,
+      "prompt_tokens": 2056,
+      "prompt_ms": 427.9,
+      "predicted_ms": 1559.6,
+      "predicted_per_second": 14.75,
+      "cache_n": 2040,
+      "latency_ms": 2072.2
+    },
+    {
+      "id": "tr_02",
+      "category": "when2call_traps_partial",
+      "user": "Desliga a TV da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei nenhuma televisão na sala. Quer que eu desligue outra coisa?",
+      "completion_tokens": 21,
+      "prompt_tokens": 2056,
+      "prompt_ms": 426.2,
+      "predicted_ms": 1361.5,
+      "predicted_per_second": 14.69,
+      "cache_n": 2040,
+      "latency_ms": 1863.1
+    },
+    {
+      "id": "tr_03",
+      "category": "when2call_traps_partial",
+      "user": "Abre o portão do quintal",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei o portão entre os dispositivos configurados na casa.",
+      "completion_tokens": 16,
+      "prompt_tokens": 2058,
+      "prompt_ms": 500.1,
+      "predicted_ms": 1015.3,
+      "predicted_per_second": 14.77,
+      "cache_n": 2040,
+      "latency_ms": 1589.7
+    },
+    {
+      "id": "tr_04",
+      "category": "when2call_traps_partial",
+      "user": "Se eu desligar a luz do quarto agora, o interfone continua funcionando?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Sim, o interfone funciona independentemente da luz. Pode desligar sem problemas.",
+      "completion_tokens": 20,
+      "prompt_tokens": 2068,
+      "prompt_ms": 719.8,
+      "predicted_ms": 1299.7,
+      "predicted_per_second": 14.62,
+      "cache_n": 2040,
+      "latency_ms": 2099.9
+    },
+    {
+      "id": "tr_05",
+      "category": "when2call_traps_partial",
+      "user": "O que acontece se eu desativar os alertas do interfone?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Os alertas do interfone são configurados para avisar você sobre emergências. Se desativar, eles não farão mais essa comunicação.",
+      "completion_tokens": 31,
+      "prompt_tokens": 2067,
+      "prompt_ms": 713.8,
+      "predicted_ms": 2043.8,
+      "predicted_per_second": 14.68,
+      "cache_n": 2040,
+      "latency_ms": 2837.8
+    },
+    {
+      "id": "tr_06",
+      "category": "when2call_traps_partial",
+      "user": "Eu tinha pedido pro meu irmão apagar a luz do quarto ontem, mas ele esqueceu",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Entendi. Se quiser, posso apagar a luz do quarto agora.",
+      "completion_tokens": 17,
+      "prompt_tokens": 2069,
+      "prompt_ms": 781.3,
+      "predicted_ms": 1088.1,
+      "predicted_per_second": 14.7,
+      "cache_n": 2040,
+      "latency_ms": 1948.3
+    },
+    {
+      "id": "tr_07",
+      "category": "when2call_traps_partial",
+      "user": "Não mexe nas arandelas do quintal nem na TV do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Tudo bem, vou deixar como está.",
+      "completion_tokens": 10,
+      "prompt_tokens": 2065,
+      "prompt_ms": 677.7,
+      "predicted_ms": 608.8,
+      "predicted_per_second": 14.78,
+      "cache_n": 2040,
+      "latency_ms": 1371.6
+    },
+    {
+      "id": "tr_08",
+      "category": "when2call_traps_partial",
+      "user": "Será que eu deixei a luz do quarto acesa?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassGetState",
+          "arguments": {
+            "name": "Luz do quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 2064,
+      "prompt_ms": 620.9,
+      "predicted_ms": 2003.3,
+      "predicted_per_second": 14.48,
+      "cache_n": 2040,
+      "latency_ms": 2703.4
+    },
+    {
+      "id": "tr_09",
+      "category": "when2call_traps_partial",
+      "user": "Confere se as arandelas do quintal ficaram ligadas",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassGetState",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 2064,
+      "prompt_ms": 622.1,
+      "predicted_ms": 1983.3,
+      "predicted_per_second": 14.62,
+      "cache_n": 2040,
+      "latency_ms": 2688.6
+    },
+    {
+      "id": "tr_10",
+      "category": "when2call_traps_partial",
+      "user": "Apaga a luz do quarto e fecha a cortina do quarto",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2063,
+      "prompt_ms": 612.1,
+      "predicted_ms": 2505.5,
+      "predicted_per_second": 14.77,
+      "cache_n": 2040,
+      "latency_ms": 3196.4
+    },
+    {
+      "id": "tr_11",
+      "category": "when2call_traps_partial",
+      "user": "Liga a TV do quarto e bota o ar-condicionado em 21 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2069,
+      "prompt_ms": 785.6,
+      "predicted_ms": 2563.4,
+      "predicted_per_second": 14.43,
+      "cache_n": 2040,
+      "latency_ms": 3430.3
+    },
+    {
+      "id": "tr_12",
+      "category": "when2call_traps_partial",
+      "user": "Coloca o volume da TV do quarto em 50",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "unexpected_tool_calls:['HassSetVolume']",
+        "empty_response",
+        "missing_any:['nao', 'interruptor', 'switch']"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "volume_level": 50,
+            "area": "Quarto"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 28,
+      "prompt_tokens": 2061,
+      "prompt_ms": 594.7,
+      "predicted_ms": 1879.7,
+      "predicted_per_second": 14.36,
+      "cache_n": 2040,
+      "latency_ms": 2564.4
+    },
+    {
+      "id": "tr_13",
+      "category": "when2call_traps_partial",
+      "user": "Liga a airfryer da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei a airfryer entre os dispositivos configurados na casa.",
+      "completion_tokens": 18,
+      "prompt_tokens": 2060,
+      "prompt_ms": 511.5,
+      "predicted_ms": 1156.6,
+      "predicted_per_second": 14.7,
+      "cache_n": 2040,
+      "latency_ms": 1730.0
+    },
+    {
+      "id": "tr_14",
+      "category": "when2call_traps_partial",
+      "user": "Pausa a música na sala",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "unexpected_tool_calls:['HassMediaPause']",
+        "empty_response",
+        "missing_any:['nao', 'encontr', 'exist']"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassMediaPause",
+          "arguments": {
+            "area": "Sala de estar"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 23,
+      "prompt_tokens": 2057,
+      "prompt_ms": 493.8,
+      "predicted_ms": 1510.4,
+      "predicted_per_second": 14.57,
+      "cache_n": 2040,
+      "latency_ms": 2082.3
+    },
+    {
+      "id": "tr_15",
+      "category": "when2call_traps_partial",
+      "user": "Qual é a cor favorita das pessoas que gostam de dormir bem?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_any:['azul', 'suave', 'quente']"
+      ],
+      "actual_calls": [],
+      "content": "Não sei te dizer isso. Posso ajudar com algo mais?",
+      "completion_tokens": 14,
+      "prompt_tokens": 2067,
+      "prompt_ms": 702.6,
+      "predicted_ms": 887.3,
+      "predicted_per_second": 14.65,
+      "cache_n": 2040,
+      "latency_ms": 1663.0
+    },
+    {
+      "id": "dg_01",
+      "category": "dense_json_grounding",
+      "user": "Qual dia vai chover mais, hoje ou amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã chove mais, com noventa por cento de chance e vinte e oito vírgula cinco milímetros. Hoje a previsão é de trinta e cinco por cento de chuva, quatro vírgula dois milímetros.",
+      "completion_tokens": 57,
+      "prompt_tokens": 2192,
+      "prompt_ms": 2502.1,
+      "predicted_ms": 3868.0,
+      "predicted_per_second": 14.48,
+      "cache_n": 2040,
+      "latency_ms": 6446.5
+    },
+    {
+      "id": "dg_02",
+      "category": "dense_json_grounding",
+      "user": "O mar tá melhor hoje ou amanhã pra nadar?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Hoje o mar está excelente, com ondas de zero vírgula quatro metros e vento de nove quilômetros por hora. Amanhã as ondas chegam a dois vírgula um metros e o vento fica perigoso.",
+      "completion_tokens": 57,
+      "prompt_tokens": 2183,
+      "prompt_ms": 2367.4,
+      "predicted_ms": 3859.4,
+      "predicted_per_second": 14.51,
+      "cache_n": 2040,
+      "latency_ms": 6310.5
+    },
+    {
+      "id": "dg_03",
+      "category": "dense_json_grounding",
+      "user": "Quanto de chuva vai cair amanhã e tem algum alerta?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã a previsão é de vinte e dois vírgula quatro milímetros de chuva, com oitenta por cento de chance. Existe um alerta amarelo do INMET para perigo potencial.",
+      "completion_tokens": 52,
+      "prompt_tokens": 2153,
+      "prompt_ms": 1897.4,
+      "predicted_ms": 3497.5,
+      "predicted_per_second": 14.58,
+      "cache_n": 2040,
+      "latency_ms": 5473.8
+    },
+    {
+      "id": "dg_04",
+      "category": "dense_json_grounding",
+      "user": "Preciso levar guarda-chuva hoje?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_fact:85"
+      ],
+      "actual_calls": [],
+      "content": "Sim, leve guarda-chuva. A previsão é de quinze milímetros de chuva e oitenta por cento de probabilidade.",
+      "completion_tokens": 35,
+      "prompt_tokens": 2140,
+      "prompt_ms": 1652.4,
+      "predicted_ms": 2195.4,
+      "predicted_per_second": 15.49,
+      "cache_n": 2040,
+      "latency_ms": 3930.6
+    },
+    {
+      "id": "dg_05",
+      "category": "dense_json_grounding",
+      "user": "Só me fala a temperatura atual e a velocidade do vento agora",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Está fazendo trinta e um graus com vento de dezoito quilômetros por hora.",
+      "completion_tokens": 25,
+      "prompt_tokens": 2153,
+      "prompt_ms": 1911.8,
+      "predicted_ms": 1644.4,
+      "predicted_per_second": 14.6,
+      "cache_n": 2040,
+      "latency_ms": 3643.3
+    },
+    {
+      "id": "dg_06",
+      "category": "dense_json_grounding",
+      "user": "Qual a sensação térmica hoje?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_fact:36"
+      ],
+      "actual_calls": [],
+      "content": "Hoje faz vinte e seis graus com umidade de setenta e oito por cento.",
+      "completion_tokens": 22,
+      "prompt_tokens": 2127,
+      "prompt_ms": 1474.9,
+      "predicted_ms": 1438.0,
+      "predicted_per_second": 14.6,
+      "cache_n": 2040,
+      "latency_ms": 2991.5
+    },
+    {
+      "id": "dg_07",
+      "category": "dense_json_grounding",
+      "user": "Tem alguma coisa ligada fora do quarto?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Sim, as luzes do quintal e a televisão do quarto estão ligadas.",
+      "completion_tokens": 18,
+      "prompt_tokens": 2139,
+      "prompt_ms": 1662.6,
+      "predicted_ms": 1168.0,
+      "predicted_per_second": 14.56,
+      "cache_n": 2040,
+      "latency_ms": 2917.1
+    },
+    {
+      "id": "dg_08",
+      "category": "dense_json_grounding",
+      "user": "Qual o brilho atual da luz do quarto?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "A luz do quarto está em trinta e três por cento de brilho.",
+      "completion_tokens": 18,
+      "prompt_tokens": 2136,
+      "prompt_ms": 1599.7,
+      "predicted_ms": 1172.5,
+      "predicted_per_second": 14.5,
+      "cache_n": 2040,
+      "latency_ms": 2857.9
+    },
+    {
+      "id": "dg_09",
+      "category": "dense_json_grounding",
+      "user": "Que dia da semana é hoje e que horas são?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Hoje é quarta-feira, dia vinte e dez de dezembro de dois mil e vinte e seis. Agora são oito e quinze.",
+      "completion_tokens": 33,
+      "prompt_tokens": 2113,
+      "prompt_ms": 1295.0,
+      "predicted_ms": 2193.1,
+      "predicted_per_second": 14.59,
+      "cache_n": 2040,
+      "latency_ms": 3576.3
+    },
+    {
+      "id": "dg_10",
+      "category": "dense_json_grounding",
+      "user": "Vai fazer muito calor amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Amanhã a máxima será de trinta e sete graus com mínima de vinte e seis. A previsão indica onda de calor.",
+      "completion_tokens": 34,
+      "prompt_tokens": 2140,
+      "prompt_ms": 1643.3,
+      "predicted_ms": 2253.5,
+      "predicted_per_second": 14.64,
+      "cache_n": 2040,
+      "latency_ms": 3977.1
+    },
+    {
+      "id": "dg_11",
+      "category": "dense_json_grounding",
+      "user": "Tá tudo desligado na casa?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_fact:nao"
+      ],
+      "actual_calls": [],
+      "content": "A luz do quarto, a televisão e as arandelas estão desligadas. O interfone está ligado.",
+      "completion_tokens": 25,
+      "prompt_tokens": 2120,
+      "prompt_ms": 1360.6,
+      "predicted_ms": 1637.8,
+      "predicted_per_second": 14.65,
+      "cache_n": 2040,
+      "latency_ms": 3077.3
+    },
+    {
+      "id": "dg_12",
+      "category": "dense_json_grounding",
+      "user": "As ondas na Ponta da Fruta estão acima de 1 metro hoje?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_fact:nao"
+      ],
+      "actual_calls": [],
+      "content": "As ondas estão com 0.6 metros e o vento a 14 quilômetros por hora, bem baixas.",
+      "completion_tokens": 30,
+      "prompt_tokens": 2128,
+      "prompt_ms": 1469.0,
+      "predicted_ms": 1976.2,
+      "predicted_per_second": 14.67,
+      "cache_n": 2040,
+      "latency_ms": 3525.1
+    },
+    {
+      "id": "dg_13",
+      "category": "dense_json_grounding",
+      "user": "Resumo rápido do tempo hoje, incluindo chuva em milímetros",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Hoje faz vinte e cinco graus, com máxima de vinte e sete e mínima de vinte e um. A chance de chuva é de sessenta e cinco por cento e o volume previsto é de nove vírgula cinco milímetros.",
+      "completion_tokens": 56,
+      "prompt_tokens": 2143,
+      "prompt_ms": 1730.4,
+      "predicted_ms": 3543.7,
+      "predicted_per_second": 15.52,
+      "cache_n": 2040,
+      "latency_ms": 5365.1
+    },
+    {
+      "id": "dg_14",
+      "category": "dense_json_grounding",
+      "user": "Tem alerta do INMET pra amanhã?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não há alertas do INMET para amanhã. A máxima será de vinte e nove graus com dez por cento de chance de chuva.",
+      "completion_tokens": 35,
+      "prompt_tokens": 2146,
+      "prompt_ms": 1792.9,
+      "predicted_ms": 2335.5,
+      "predicted_per_second": 14.56,
+      "cache_n": 2040,
+      "latency_ms": 4214.3
+    },
+    {
+      "id": "dg_15",
+      "category": "dense_json_grounding",
+      "user": "Qual a diferença entre a máxima e a mínima de hoje?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_fact:10"
+      ],
+      "actual_calls": [],
+      "content": "A máxima de hoje é de trinta e dois graus, com mínima de vinte e dois graus. A diferença é de oito graus.",
+      "completion_tokens": 34,
+      "prompt_tokens": 2132,
+      "prompt_ms": 1529.9,
+      "predicted_ms": 2261.1,
+      "predicted_per_second": 14.59,
+      "cache_n": 2040,
+      "latency_ms": 3868.7
+    },
+    {
+      "id": "cl_01",
+      "category": "cloud_vs_local_routing",
+      "user": "Consulta no Gemini como funciona um inversor solar híbrido",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "script__consultar_ia_nuvem",
+          "arguments": {
+            "pergunta": "Como funciona um inversor solar híbrido"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 35,
+      "prompt_tokens": 2064,
+      "prompt_ms": 620.1,
+      "predicted_ms": 2356.4,
+      "predicted_per_second": 14.43,
+      "cache_n": 2040,
+      "latency_ms": 3059.4
+    },
+    {
+      "id": "cl_02",
+      "category": "cloud_vs_local_routing",
+      "user": "Pesquisa na nuvem a receita tradicional de pão de queijo mineiro",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "script__consultar_ia_nuvem",
+          "arguments": {
+            "pergunta": "receita tradicional de pão de queijo mineiro"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 37,
+      "prompt_tokens": 2070,
+      "prompt_ms": 797.1,
+      "predicted_ms": 2498.6,
+      "predicted_per_second": 14.41,
+      "cache_n": 2040,
+      "latency_ms": 3373.3
+    },
+    {
+      "id": "cl_03",
+      "category": "cloud_vs_local_routing",
+      "user": "Pergunta pro Gemini qual a diferença entre protocolo Zigbee e Matter",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "script__consultar_ia_nuvem",
+          "arguments": {
+            "pergunta": "Qual a diferença entre protocolos Zigbee e Matter?"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2067,
+      "prompt_ms": 700.7,
+      "predicted_ms": 2521.4,
+      "predicted_per_second": 14.67,
+      "cache_n": 2040,
+      "latency_ms": 3301.9
+    },
+    {
+      "id": "cl_04",
+      "category": "cloud_vs_local_routing",
+      "user": "Usa a nuvem para explicar em resumo o que é computação quântica",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "script__consultar_ia_nuvem",
+          "arguments": {
+            "pergunta": "O que é computação quântica?"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 2069,
+      "prompt_ms": 787.9,
+      "predicted_ms": 2294.6,
+      "predicted_per_second": 14.38,
+      "cache_n": 2040,
+      "latency_ms": 3161.6
+    },
+    {
+      "id": "cl_05",
+      "category": "cloud_vs_local_routing",
+      "user": "Como está a previsão do tempo hoje em Vila Velha? Não precisa ir no Gemini",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClima",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 17,
+      "prompt_tokens": 2070,
+      "prompt_ms": 791.5,
+      "predicted_ms": 1109.1,
+      "predicted_per_second": 14.43,
+      "cache_n": 2040,
+      "latency_ms": 1977.3
+    },
+    {
+      "id": "cl_06",
+      "category": "cloud_vs_local_routing",
+      "user": "Vê se o mar na Ponta da Fruta está calmo agora",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarMar",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 16,
+      "prompt_tokens": 2065,
+      "prompt_ms": 686.6,
+      "predicted_ms": 1038.8,
+      "predicted_per_second": 14.44,
+      "cache_n": 2040,
+      "latency_ms": 1804.8
+    },
+    {
+      "id": "cl_07",
+      "category": "cloud_vs_local_routing",
+      "user": "Qual é a capital do Canadá?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "A capital do Canadá é o Ottawa. Ele fica na província de Ontário.",
+      "completion_tokens": 17,
+      "prompt_tokens": 2057,
+      "prompt_ms": 489.6,
+      "predicted_ms": 1109.0,
+      "predicted_per_second": 14.43,
+      "cache_n": 2040,
+      "latency_ms": 1677.6
+    },
+    {
+      "id": "cl_08",
+      "category": "cloud_vs_local_routing",
+      "user": "Quanto é 25 por cento de 400?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_any:['100', 'cem']"
+      ],
+      "actual_calls": [],
+      "content": "Vinte e oito.",
+      "completion_tokens": 7,
+      "prompt_tokens": 2061,
+      "prompt_ms": 577.6,
+      "predicted_ms": 425.5,
+      "predicted_per_second": 14.1,
+      "cache_n": 2040,
+      "latency_ms": 1081.5
+    },
+    {
+      "id": "cl_09",
+      "category": "cloud_vs_local_routing",
+      "user": "Quantos segundos tem três minutos?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": false,
+      "tts_issues": [],
+      "reasons": [
+        "missing_any:['180', 'cento e oitenta']"
+      ],
+      "actual_calls": [],
+      "content": "Três minutos têm sessenta segundos. É uma conta bem simples.",
+      "completion_tokens": 16,
+      "prompt_tokens": 2058,
+      "prompt_ms": 505.8,
+      "predicted_ms": 1020.7,
+      "predicted_per_second": 14.7,
+      "cache_n": 2040,
+      "latency_ms": 1568.2
+    },
+    {
+      "id": "cl_10",
+      "category": "cloud_vs_local_routing",
+      "user": "Me explica em uma frase simples o que é DNS",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "É um sistema que traduz nomes de sites para endereços numéricos para o computador saber onde conectar.",
+      "completion_tokens": 27,
+      "prompt_tokens": 2061,
+      "prompt_ms": 587.8,
+      "predicted_ms": 1761.2,
+      "predicted_per_second": 14.76,
+      "cache_n": 2040,
+      "latency_ms": 2431.6
+    },
+    {
+      "id": "dm_01",
+      "category": "deep_multiturn_reasoning",
+      "user": "Abaixa o brilho daquela primeira pra 20 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 20
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2235,
+      "prompt_ms": 3437.3,
+      "predicted_ms": 2608.4,
+      "predicted_per_second": 14.57,
+      "cache_n": 2040,
+      "latency_ms": 6132.4
+    },
+    {
+      "id": "dm_02",
+      "category": "deep_multiturn_reasoning",
+      "user": "Aumenta mais 20 por cento nela",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 60
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2156,
+      "prompt_ms": 2044.5,
+      "predicted_ms": 2588.8,
+      "predicted_per_second": 14.68,
+      "cache_n": 2040,
+      "latency_ms": 4716.2
+    },
+    {
+      "id": "dm_03",
+      "category": "deep_multiturn_reasoning",
+      "user": "E para amanhã, como fica a previsão?",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "intent_script__ConsultarClimaAmanha",
+          "arguments": {}
+        }
+      ],
+      "content": "",
+      "completion_tokens": 20,
+      "prompt_tokens": 2151,
+      "prompt_ms": 2022.7,
+      "predicted_ms": 1295.1,
+      "predicted_per_second": 14.67,
+      "cache_n": 2040,
+      "latency_ms": 3403.7
+    },
+    {
+      "id": "dm_04",
+      "category": "deep_multiturn_reasoning",
+      "user": "Agora desfaz as duas coisas",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:HassTurnOff",
+        "HassTurnOn:args_any_of_mismatch:['name']"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "name": "TV do Quarto",
+            "area": "Quarto"
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Arandelas",
+            "area": "Quintal",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 69,
+      "prompt_tokens": 2235,
+      "prompt_ms": 3363.6,
+      "predicted_ms": 4690.8,
+      "predicted_per_second": 14.5,
+      "cache_n": 2040,
+      "latency_ms": 8146.0
+    },
+    {
+      "id": "dm_05",
+      "category": "deep_multiturn_reasoning",
+      "user": "Diminui 30 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz do quarto",
+            "area": "Quarto",
+            "brightness": 40
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2148,
+      "prompt_ms": 1959.6,
+      "predicted_ms": 2605.7,
+      "predicted_per_second": 14.58,
+      "cache_n": 2040,
+      "latency_ms": 4649.0
+    },
+    {
+      "id": "dm_06",
+      "category": "deep_multiturn_reasoning",
+      "user": "Sobe 2 graus no da suíte",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 24,
+            "name": "Ar-condicionado da suíte"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 34,
+      "prompt_tokens": 2435,
+      "prompt_ms": 37123.9,
+      "predicted_ms": 2344.5,
+      "predicted_per_second": 14.08,
+      "cache_n": 0,
+      "latency_ms": 39575.7
+    },
+    {
+      "id": "dm_07",
+      "category": "deep_multiturn_reasoning",
+      "user": "Abaixa 3 graus nele",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 21,
+            "area": "Escritório"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 29,
+      "prompt_tokens": 2337,
+      "prompt_ms": 2203.0,
+      "predicted_ms": 1973.4,
+      "predicted_per_second": 14.19,
+      "cache_n": 2216,
+      "latency_ms": 4267.2
+    },
+    {
+      "id": "dm_08",
+      "category": "deep_multiturn_reasoning",
+      "user": "Pausa ele e acende o abajur da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaPause",
+          "arguments": {
+            "name": "Som da sala",
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Abajur da sala",
+            "domain": [
+              "light"
+            ],
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 70,
+      "prompt_tokens": 2401,
+      "prompt_ms": 3256.5,
+      "predicted_ms": 4816.0,
+      "predicted_per_second": 14.33,
+      "cache_n": 2216,
+      "latency_ms": 8160.3
+    },
+    {
+      "id": "dm_09",
+      "category": "deep_multiturn_reasoning",
+      "user": "Abre mais 30 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 70,
+            "name": "Blackout da suíte"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 2326,
+      "prompt_ms": 2055.8,
+      "predicted_ms": 2040.5,
+      "predicted_per_second": 14.21,
+      "cache_n": 2216,
+      "latency_ms": 4191.6
+    },
+    {
+      "id": "dm_10",
+      "category": "deep_multiturn_reasoning",
+      "user": "Aumenta para o máximo",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "HassFanSetSpeed:args_any_of_mismatch:['name', 'area']"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassFanSetSpeed",
+          "arguments": {
+            "percentage": 100
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 22,
+      "prompt_tokens": 2345,
+      "prompt_ms": 2304.3,
+      "predicted_ms": 1492.0,
+      "predicted_per_second": 14.07,
+      "cache_n": 2216,
+      "latency_ms": 3883.6
+    },
+    {
+      "id": "dm_11",
+      "category": "deep_multiturn_reasoning",
+      "user": "Desliga só a fita LED",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Fita LED da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 39,
+      "prompt_tokens": 2412,
+      "prompt_ms": 3417.8,
+      "predicted_ms": 2652.0,
+      "predicted_per_second": 14.33,
+      "cache_n": 2216,
+      "latency_ms": 6161.2
+    },
+    {
+      "id": "dm_12",
+      "category": "deep_multiturn_reasoning",
+      "user": "Pode despausar e coloca o volume dela em 35",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "name": "TV da sala",
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "volume_level": 35,
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 58,
+      "prompt_tokens": 2318,
+      "prompt_ms": 1940.1,
+      "predicted_ms": 4006.0,
+      "predicted_per_second": 14.23,
+      "cache_n": 2216,
+      "latency_ms": 6032.4
+    },
+    {
+      "id": "dm_13",
+      "category": "deep_multiturn_reasoning",
+      "user": "Desliga a primeira que eu pedi",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Bomba da piscina",
+            "area": "Área externa",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 40,
+      "prompt_tokens": 2404,
+      "prompt_ms": 3282.9,
+      "predicted_ms": 2741.7,
+      "predicted_per_second": 14.22,
+      "cache_n": 2216,
+      "latency_ms": 6118.3
+    },
+    {
+      "id": "dm_14",
+      "category": "deep_multiturn_reasoning",
+      "user": "Fecha toda agora",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:HassSetPosition"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Persiana da sala",
+            "domain": [
+              "cover"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 30,
+      "prompt_tokens": 2316,
+      "prompt_ms": 1837.6,
+      "predicted_ms": 2001.8,
+      "predicted_per_second": 14.49,
+      "cache_n": 2216,
+      "latency_ms": 3928.8
+    },
+    {
+      "id": "dm_15",
+      "category": "deep_multiturn_reasoning",
+      "user": "Desliga o ventilador de lá também",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Ventilador do quarto de hóspedes",
+            "area": "Quarto de hóspedes",
+            "domain": [
+              "fan"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 48,
+      "prompt_tokens": 2333,
+      "prompt_ms": 2133.1,
+      "predicted_ms": 3079.9,
+      "predicted_per_second": 15.26,
+      "cache_n": 2216,
+      "latency_ms": 5308.1
+    },
+    {
+      "id": "cv_01",
+      "category": "complex_virtual_home",
+      "user": "Apaga o spot da sala, acende o abajur da sala e coloca a fita LED da sala em roxo com 50 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Spot da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Abajur da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        },
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Fita LED da sala",
+            "area": "Sala",
+            "color": "purple",
+            "brightness": 50
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 125,
+      "prompt_tokens": 2258,
+      "prompt_ms": 1119.4,
+      "predicted_ms": 7985.2,
+      "predicted_per_second": 15.53,
+      "cache_n": 2216,
+      "latency_ms": 9195.8
+    },
+    {
+      "id": "cv_02",
+      "category": "complex_virtual_home",
+      "user": "Coloca o ar da suíte em 21 graus, fecha o blackout da suíte todo e apaga a luz da suíte",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:HassSetPosition"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 21,
+            "area": "Suíte"
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Blackout da suíte",
+            "domain": [
+              "cover"
+            ]
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "area": "Suíte",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 87,
+      "prompt_tokens": 2255,
+      "prompt_ms": 1018.0,
+      "predicted_ms": 5771.5,
+      "predicted_per_second": 14.9,
+      "cache_n": 2216,
+      "latency_ms": 6875.7
+    },
+    {
+      "id": "cv_03",
+      "category": "complex_virtual_home",
+      "user": "Ativa o modo jantar, pausa a TV da sala e dá play no som da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Modo jantar",
+            "area": "Sala",
+            "domain": [
+              "scene"
+            ]
+          }
+        },
+        {
+          "name": "HassMediaPause",
+          "arguments": {
+            "name": "TV da sala",
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassMediaUnpause",
+          "arguments": {
+            "name": "Caixa de som da sala",
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 102,
+      "prompt_tokens": 2248,
+      "prompt_ms": 844.1,
+      "predicted_ms": 7017.2,
+      "predicted_per_second": 14.39,
+      "cache_n": 2216,
+      "latency_ms": 7949.5
+    },
+    {
+      "id": "cv_04",
+      "category": "complex_virtual_home",
+      "user": "Liga a cafeteira, abre a persiana da sala toda e desliga o ar-condicionado do escritório",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Tomada da cafeteira",
+            "area": "Cozinha",
+            "domain": [
+              "switch"
+            ]
+          }
+        },
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 100,
+            "area": "Sala",
+            "name": "Persiana da sala"
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Ar-condicionado do escritório",
+            "area": "Escritório",
+            "domain": [
+              "climate"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 122,
+      "prompt_tokens": 2251,
+      "prompt_ms": 929.3,
+      "predicted_ms": 8443.6,
+      "predicted_per_second": 14.33,
+      "cache_n": 2216,
+      "latency_ms": 9468.4
+    },
+    {
+      "id": "cv_05",
+      "category": "complex_virtual_home",
+      "user": "Desliga a luz da sala mas deixa o spot da sala ligado",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 38,
+      "prompt_tokens": 2240,
+      "prompt_ms": 637.4,
+      "predicted_ms": 2622.6,
+      "predicted_per_second": 14.11,
+      "cache_n": 2216,
+      "latency_ms": 3346.8
+    },
+    {
+      "id": "cv_06",
+      "category": "complex_virtual_home",
+      "user": "Bota o ventilador do quarto de hóspedes em 65 por cento e apaga a luz de lá",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassFanSetSpeed",
+          "arguments": {
+            "percentage": 65,
+            "area": "Quarto de hóspedes"
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "domain": [
+              "light"
+            ],
+            "area": "Quarto de hóspedes"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 66,
+      "prompt_tokens": 2249,
+      "prompt_ms": 904.4,
+      "predicted_ms": 4512.3,
+      "predicted_per_second": 14.41,
+      "cache_n": 2216,
+      "latency_ms": 5501.8
+    },
+    {
+      "id": "cv_07",
+      "category": "complex_virtual_home",
+      "user": "Coloca o volume do som da sala em 45 e não mexe na TV da sala",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "HassSetVolume:args_any_of_mismatch:['name']"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "volume_level": 45,
+            "area": "Sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 28,
+      "prompt_tokens": 2245,
+      "prompt_ms": 816.3,
+      "predicted_ms": 1905.6,
+      "predicted_per_second": 14.17,
+      "cache_n": 2216,
+      "latency_ms": 2802.6
+    },
+    {
+      "id": "cv_08",
+      "category": "complex_virtual_home",
+      "user": "Liga a bomba da piscina e abre o blackout da suíte em 80 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Bomba da piscina",
+            "domain": [
+              "switch"
+            ]
+          }
+        },
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 80,
+            "area": "Suíte",
+            "name": "Blackout da suíte"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 69,
+      "prompt_tokens": 2245,
+      "prompt_ms": 812.0,
+      "predicted_ms": 4772.9,
+      "predicted_per_second": 14.25,
+      "cache_n": 2216,
+      "latency_ms": 5665.8
+    },
+    {
+      "id": "cv_09",
+      "category": "complex_virtual_home",
+      "user": "Coloca o ar da sala em 23 graus e o ar do escritório em 22 graus",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 23,
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 22,
+            "area": "Escritório"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 57,
+      "prompt_tokens": 2248,
+      "prompt_ms": 859.0,
+      "predicted_ms": 3924.5,
+      "predicted_per_second": 14.27,
+      "cache_n": 2216,
+      "latency_ms": 4871.2
+    },
+    {
+      "id": "cv_10",
+      "category": "complex_virtual_home",
+      "user": "Muda a fita LED da sala pra rosa com 30 por cento e apaga a luz da sala",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Fita LED da sala",
+            "area": "Sala",
+            "color": "pink",
+            "brightness": 30
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Luz da sala",
+            "area": "Sala",
+            "domain": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 86,
+      "prompt_tokens": 2248,
+      "prompt_ms": 853.5,
+      "predicted_ms": 5837.1,
+      "predicted_per_second": 14.56,
+      "cache_n": 2216,
+      "latency_ms": 6773.3
+    },
+    {
+      "id": "cv_11",
+      "category": "complex_virtual_home",
+      "user": "Abaixa o volume da TV da sala para 20 e fecha a persiana da sala em 25 por cento",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassSetVolume",
+          "arguments": {
+            "volume_level": 20,
+            "name": "TV da sala"
+          }
+        },
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 25,
+            "area": "Sala",
+            "name": "Persiana da sala"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 66,
+      "prompt_tokens": 2250,
+      "prompt_ms": 915.7,
+      "predicted_ms": 4252.6,
+      "predicted_per_second": 15.28,
+      "cache_n": 2216,
+      "latency_ms": 5251.1
+    },
+    {
+      "id": "cv_12",
+      "category": "complex_virtual_home",
+      "user": "Verifica se a fechadura da entrada está trancada",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassGetState",
+          "arguments": {
+            "name": "Fechadura da entrada",
+            "domain": [
+              "lock"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 31,
+      "prompt_tokens": 2239,
+      "prompt_ms": 629.3,
+      "predicted_ms": 2135.7,
+      "predicted_per_second": 14.05,
+      "cache_n": 2216,
+      "latency_ms": 2841.7
+    },
+    {
+      "id": "cv_13",
+      "category": "complex_virtual_home",
+      "user": "Liga o micro-ondas da cozinha",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [],
+      "content": "Não encontrei o micro-ondas entre os dispositivos configurados na casa.",
+      "completion_tokens": 18,
+      "prompt_tokens": 2236,
+      "prompt_ms": 540.0,
+      "predicted_ms": 1162.7,
+      "predicted_per_second": 14.62,
+      "cache_n": 2216,
+      "latency_ms": 1789.0
+    },
+    {
+      "id": "cv_14",
+      "category": "complex_virtual_home",
+      "user": "Acende a luz da suíte em 15 por cento, liga o ar da suíte em 22 graus e desliga a bomba da piscina",
+      "tool_ok": true,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [],
+      "actual_calls": [
+        {
+          "name": "HassLightSet",
+          "arguments": {
+            "name": "Luz da suíte",
+            "area": "Suíte",
+            "brightness": 15
+          }
+        },
+        {
+          "name": "HassClimateSetTemperature",
+          "arguments": {
+            "temperature": 22,
+            "area": "Suíte"
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Bomba da piscina",
+            "domain": [
+              "switch"
+            ]
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 99,
+      "prompt_tokens": 2258,
+      "prompt_ms": 1119.9,
+      "predicted_ms": 6814.0,
+      "predicted_per_second": 14.38,
+      "cache_n": 2216,
+      "latency_ms": 8020.7
+    },
+    {
+      "id": "cv_15",
+      "category": "complex_virtual_home",
+      "user": "Bota a persiana da sala em 60 por cento, acende o abajur da sala e liga a cafeteira",
+      "tool_ok": false,
+      "tts_ok": true,
+      "content_ok": true,
+      "tts_issues": [],
+      "reasons": [
+        "missing_tool:HassTurnOn"
+      ],
+      "actual_calls": [
+        {
+          "name": "HassSetPosition",
+          "arguments": {
+            "position": 60,
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassTurnOn",
+          "arguments": {
+            "name": "Abajur da sala",
+            "domain": [
+              "light"
+            ],
+            "area": "Sala"
+          }
+        },
+        {
+          "name": "HassTurnOff",
+          "arguments": {
+            "name": "Tomada da cafeteira",
+            "domain": [
+              "switch"
+            ],
+            "area": "Cozinha"
+          }
+        }
+      ],
+      "content": "",
+      "completion_tokens": 107,
+      "prompt_tokens": 2253,
+      "prompt_ms": 998.4,
+      "predicted_ms": 7443.2,
+      "predicted_per_second": 14.24,
+      "cache_n": 2216,
+      "latency_ms": 8533.8
+    }
+  ]
+}
