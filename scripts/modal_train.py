@@ -326,7 +326,7 @@ def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
         bias="none",
         task_type="CAUSAL_LM",
         use_rslora=False,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "w1", "w2", "w3"],
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "w1", "w2", "w3", "in_proj", "out_proj"],
     )
     model = get_peft_model(model, lora_cfg)
     model.print_trainable_parameters()
@@ -409,14 +409,68 @@ def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
     )
 
     stats = trainer.train()
-    print("[LFM3] Treino concluído:", stats, flush=True)
+    print("[LFM3] SFT concluído:", stats, flush=True)
 
-    # Backup do LoRA adapter no Volume
+    # Backup do LoRA pós-SFT no Volume antes do DPO
+    sft_lora_dir = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-sft-lora"
+    model.save_pretrained(sft_lora_dir)
+    tokenizer.save_pretrained(sft_lora_dir)
+    out_vol.commit()
+    hf_vol.commit()
+
+    # Fase 2: On-Policy DPO pós-SFT (se data/lfm3_dpo_pairs.jsonl existir)
+    dpo_path = Path(data_dir) / "lfm3_dpo_pairs.jsonl"
+    if dpo_path.exists():
+        try:
+            from trl import DPOConfig, DPOTrainer
+
+            del trainer
+            gc.collect()
+            torch.cuda.empty_cache()
+
+            dpo_ds = load_dataset("json", data_files=str(dpo_path), split="train")
+            print(f"[LFM3] Iniciando On-Policy DPO com {len(dpo_ds)} pares...", flush=True)
+            dpo_args = DPOConfig(
+                beta=0.1,
+                max_length=max_len,
+                learning_rate=1e-5,
+                per_device_train_batch_size=1,
+                gradient_accumulation_steps=8,
+                num_train_epochs=1,
+                warmup_ratio=0.1,
+                lr_scheduler_type="cosine",
+                optim="adamw_8bit",
+                max_grad_norm=0.5,
+                bf16=has_bf16,
+                fp16=not has_bf16,
+                logging_steps=5,
+                save_strategy="no",
+                output_dir="/tmp/dpo_lfm3",
+                report_to="none",
+                remove_unused_columns=False,
+            )
+            dpo_trainer = DPOTrainer(
+                model=model,
+                ref_model=None,
+                args=dpo_args,
+                train_dataset=dpo_ds,
+                processing_class=tokenizer,
+            )
+            dpo_stats = dpo_trainer.train()
+            print("[LFM3] On-Policy DPO concluído:", dpo_stats, flush=True)
+            del dpo_trainer
+            gc.collect()
+            torch.cuda.empty_cache()
+        except Exception as e:
+            import traceback
+            print(f"[LFM3] AVISO: DPO falhou ({e}), mantendo modelo SFT:", flush=True)
+            traceback.print_exc()
+
+    # Backup do LoRA final (pós-DPO) no Volume
     lora_dir = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-lora"
     model.save_pretrained(lora_dir)
     tokenizer.save_pretrained(lora_dir)
     out_vol.commit()
-    hf_vol.commit()
 
     # Sanidade rápida
     model.config.use_cache = True
@@ -433,7 +487,8 @@ def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
     tokenizer.save_pretrained(merged_dir)
 
     shutil.rmtree("/tmp/checkpoints_lfm3", ignore_errors=True)
-    del trainer, model, merged
+    shutil.rmtree("/tmp/dpo_lfm3", ignore_errors=True)
+    del model, merged
     gc.collect()
     torch.cuda.empty_cache()
 
@@ -453,17 +508,31 @@ def train_lfm3(epochs: int = 2, tag: str = "v4", chunks: int = 24) -> list[str]:
         ]
     )
 
-    out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
-    out_hq = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-hqembd.gguf"
     out_q8 = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-q8embd.gguf"
+    out_q8attn = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-q8attn.gguf"
+    out_pure = f"{OUT_MOUNT}/lfm3-1.7b-br-ha-ptbr-{tag}-imatrix-Q4_0-pure.gguf"
 
     _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--imatrix", imatrix_path, f16_path, out_pure, "Q4_0"])
-    _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--token-embedding-type", "q6_k", "--imatrix", imatrix_path, f16_path, out_hq, "Q4_0"])
     _run(["/opt/llama.cpp/build/bin/llama-quantize", "--pure", "--token-embedding-type", "q8_0", "--imatrix", imatrix_path, f16_path, out_q8, "Q4_0"])
+    results = [Path(out_pure).name, Path(out_q8).name]
+    try:
+        _run([
+            "/opt/llama.cpp/build/bin/llama-quantize",
+            "--pure",
+            "--token-embedding-type", "q8_0",
+            "--tensor-type", "attn_.*=q8_0",
+            "--imatrix", imatrix_path,
+            f16_path,
+            out_q8attn,
+            "Q4_0",
+        ])
+        results.append(Path(out_q8attn).name)
+    except Exception as e:
+        print(f"[LFM3] AVISO: quantização --tensor-type attn_.*=q8_0 falhou: {e}", flush=True)
     os.remove(f16_path)
 
     out_vol.commit()
-    return [Path(out_pure).name, Path(out_hq).name, Path(out_q8).name]
+    return results
 
 
 @app.function(

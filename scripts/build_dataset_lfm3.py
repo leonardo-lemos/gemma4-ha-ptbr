@@ -182,6 +182,178 @@ def generate_v4_targeted_examples(rng: random.Random, banks: dict) -> list[dict]
                 {"role": "assistant", "content": "", "tool_calls": [{"id": "call_2", "type": "function", "function": {"name": "HassClimateSetTemperature", "arguments": {"name": name, "area": area, "temperature": t2}}}]},
             ],
         })
+    # 4) ~100 exemplos de CoT falado curto em PT-BR (contas cotidianas, conversões e diferença de temperatura)
+    cot_math_templates = [
+        # Minutos <-> segundos
+        ("Quantos segundos tem dois minutos?", "Dois minutos têm duas vezes sessenta, que dá cento e vinte segundos."),
+        ("Quantos segundos tem quatro minutos?", "Quatro minutos têm quatro vezes sessenta, que dá duzentos e quarenta segundos."),
+        ("Quantos segundos tem cinco minutos?", "Cinco minutos têm cinco vezes sessenta, que dá trezentos segundos."),
+        ("Quantos segundos tem um minuto e meio?", "Um minuto tem sessenta segundos e meio minuto tem trinta, então dá noventa segundos."),
+        ("Quantos segundos tem dois minutos e meio?", "Dois minutos têm cento e vinte segundos e meio minuto tem trinta, somando cento e cinquenta segundos."),
+        # Horas <-> minutos
+        ("Quantos minutos tem uma hora e meia?", "Uma hora tem sessenta minutos e meia hora tem trinta, então dá noventa minutos."),
+        ("Quantos minutos tem três horas?", "Três horas têm três vezes sessenta, que dá cento e oitenta minutos."),
+        ("Quantos minutos tem três horas e meia?", "Três horas têm cento e oitenta minutos e meia hora tem trinta, somando duzentos e dez minutos."),
+        ("Quantos minutos tem quatro horas?", "Quatro horas têm quatro vezes sessenta, que dá duzentos e quarenta minutos."),
+        ("Quantos minutos tem meia hora?", "Meia hora é metade de sessenta, então são trinta minutos."),
+        # Quilômetros <-> metros
+        ("Quantos metros tem dois quilômetros?", "Dois quilômetros têm duas vezes mil, que dá dois mil metros."),
+        ("Quantos metros tem dois quilômetros e meio?", "Dois quilômetros têm dois mil metros e meio quilômetro tem quinhentos, somando dois mil e quinhentos metros."),
+        ("Quantos metros tem três quilômetros e meio?", "Três quilômetros têm três mil metros e meio quilômetro tem quinhentos, somando três mil e quinhentos metros."),
+        ("Quantos metros tem meio quilômetro?", "Meio quilômetro é metade de mil, então são quinhentos metros."),
+        ("Quantos metros tem quatro quilômetros?", "Quatro quilômetros têm quatro vezes mil, que dá quatro mil metros."),
+        # Porcentagens cotidianas
+        ("Quanto é 10 por cento de 300?", "Dez por cento de trezentos é trezentos dividido por dez, que dá trinta."),
+        ("Quanto é 20 por cento de 500?", "Dez por cento de quinhentos é cinquenta, então vinte por cento dá cem."),
+        ("Quanto é 25 por cento de 200?", "Vinte e cinco por cento é um quarto, e duzentos dividido por quatro dá cinquenta."),
+        ("Quanto é 25 por cento de 800?", "Vinte e cinco por cento é um quarto, e oitocentos dividido por quatro dá duzentos."),
+        ("Quanto é 50 por cento de 340?", "Cinquenta por cento é metade, e metade de trezentos e quarenta é cento e setenta."),
+        ("Quanto é 15 por cento de 400?", "Dez por cento de quatrocentos é quarenta e cinco por cento é vinte, somando sessenta."),
+        ("Quanto é 30 por cento de 200?", "Dez por cento de duzentos é vinte, então três vezes vinte dá sessenta."),
+        ("Quanto é 10 por cento de 150?", "Dez por cento de cento e cinquenta é cento e cinquenta dividido por dez, que dá quinze."),
+        ("Quanto é 20 por cento de 250?", "Dez por cento de duzentos e cinquenta é vinte e cinco, então o dobro dá cinquenta."),
+        ("Quanto é 50 por cento de 90?", "Cinquenta por cento é metade, e metade de noventa é quarenta e cinco."),
+    ]
+    for _ in range(3):
+        for q, a in cot_math_templates:
+            devices = b.build_virtual_home(rng, banks, include_real_home=(rng.random() < 0.5))
+            sys_prompt = b.make_system_prompt(rng, banks, devices)
+            out.append({
+                "category": "v6_cot_math_ptbr",
+                "source": "programmatic",
+                "messages": [
+                    {"role": "system", "content": sys_prompt},
+                    {"role": "user", "content": q},
+                    {"role": "assistant", "content": a},
+                ],
+            })
+
+    # 4b) ~30 exemplos de leitura exata de sensacao_termica e diferença máxima - mínima no JSON de clima
+    for _ in range(30):
+        devices = b.build_virtual_home(rng, banks, include_real_home=True)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        t_min = rng.randint(18, 24)
+        diff = rng.randint(5, 13)
+        t_max = t_min + diff
+        t_cur = rng.randint(t_min + 1, t_max - 1)
+        t_feel = t_cur + rng.randint(2, 6)
+        if rng.random() < 0.5:
+            q = rng.choice([
+                "Qual a diferença entre a temperatura máxima e a mínima hoje?",
+                "Quantos graus varia a temperatura hoje entre mínima e máxima?",
+                "Qual a amplitude térmica de hoje?",
+            ])
+            a = f"A máxima é de {t_max} graus e a mínima é de {t_min} graus. De {t_min} para {t_max}, a diferença é de {diff} graus."
+        else:
+            q = rng.choice([
+                "Qual está a sensação térmica agora?",
+                "Qual é a sensação térmica lá fora?",
+                "Quanto tá a sensação térmica hoje?",
+            ])
+            a = f"A temperatura atual é de {t_cur} graus, mas a sensação térmica está em {t_feel} graus."
+        out.append({
+            "category": "v6_json_field_math",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": q},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "intent_script__ConsultarClima", "arguments": {}}}]},
+                {"role": "tool", "tool_call_id": "c1", "name": "intent_script__ConsultarClima", "content": json.dumps({"temperatura_atual": f"{t_cur} °C", "sensacao_termica": f"{t_feel} °C", "maxima": f"{t_max} °C", "minima": f"{t_min} °C", "prob_chuva": "20%"}, ensure_ascii=False)},
+                {"role": "assistant", "content": a},
+            ],
+        })
+
+    # 5) ~50 exemplos de diminutivos/gírias de cor + pedidos informais de hora (GetDateTime)
+    slang_colors = [
+        ("rosa choque", "pink"), ("rosinha", "pink"), ("amarelinho", "yellow"), ("amarelo claro", "yellow"),
+        ("azulzinho", "blue"), ("azul marinho", "blue"), ("verde limão", "green"), ("verdinho", "green"),
+        ("roxinho", "purple"), ("lilás", "purple"), ("vermelhinho", "red"), ("laranjinha", "orange"),
+    ]
+    for _ in range(35):
+        devices = b.build_virtual_home(rng, banks, include_real_home=True)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        pt_col, en_col = rng.choice(slang_colors)
+        br = rng.choice([20, 30, 35, 40, 50, 60, 75, 80])
+        u = rng.choice([
+            f"coloca a luz do quarto no {pt_col} com brilho {br} por cento",
+            f"bota a lampada do quarto {pt_col} em {br} por cento",
+            f"muda a cor da luz do quarto pra {pt_col} brilho {br}",
+        ])
+        out.append({
+            "category": "v6_slang_colors",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": u},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "HassLightSet", "arguments": {"name": "Luz do quarto", "area": "Quarto", "color": en_col, "brightness": br}}}]},
+            ],
+        })
+
+    informal_time = [
+        "fala as horas aí mano", "que hora é agora parceiro", "me vê a hora aí",
+        "quantas horas são agora aí", "sabe me dizer que horas são", "fala a hora exata",
+        "que horas são aí meu amigo", "me diz a hora agora", "tá dando que horas",
+    ]
+    for u in informal_time:
+        devices = b.build_virtual_home(rng, banks, include_real_home=True)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        out.append({
+            "category": "v6_informal_datetime",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": u},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "GetDateTime", "arguments": {}}}]},
+            ],
+        })
+
+    # 6) ~40 exemplos de when2call switch vs media_player + name obrigatório quando há 2 media_players na sala
+    for _ in range(20):
+        devices = b.build_virtual_home(rng, banks, include_real_home=True)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        u = rng.choice([
+            "Aumenta o volume da TV do quarto para 60",
+            "Abaixa o volume da televisão do quarto para 20",
+            "Pausa a TV do quarto",
+            "Coloca a música da sala no volume 30",
+            "Despausa o som da sala de estar",
+        ])
+        if "TV" in u or "televisão" in u:
+            ans = "A televisão do quarto está cadastrada apenas como interruptor, então eu só consigo ligar ou desligar ela, não controlar volume ou reprodução."
+        else:
+            ans = "Não encontrei nenhum aparelho de som ou música cadastrado na sala."
+        out.append({
+            "category": "v6_domain_guard",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": u},
+                {"role": "assistant", "content": ans},
+            ],
+        })
+
+    for _ in range(20):
+        devices = b.build_virtual_home(rng, banks, include_real_home=False)
+        sys_prompt = b.make_system_prompt(rng, banks, devices)
+        sys_prompt += "\n- names: TV da sala, Televisão da sala\n  domain: media_player\n  areas: Sala\n  state: playing"
+        sys_prompt += "\n- names: Som da sala, Caixa de som da sala\n  domain: media_player\n  areas: Sala\n  state: paused"
+        vol = rng.choice([25, 35, 40, 55, 65, 75])
+        if rng.random() < 0.5:
+            u = f"Coloca o volume do som da sala em {vol} e deixa a TV quieta"
+            target_name = "Som da sala"
+        else:
+            u = f"Ajusta o volume da TV da sala para {vol} sem mexer no som"
+            target_name = "TV da sala"
+        out.append({
+            "category": "v6_disambiguate_media",
+            "source": "programmatic",
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": u},
+                {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "HassSetVolume", "arguments": {"name": target_name, "area": "Sala", "volume_level": vol}}}]},
+            ],
+        })
+
     return out
 
 
